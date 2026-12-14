@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Makanan — NutriMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'water-bright': '#2575FC',
+        'lime-glow': '#D9F99D',
+        'on-lime-glow': '#181D17',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#9A3500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#7F2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#7F2B00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface-container-lowest flex flex-col relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Bleed Hero Food Image with Floating Contextual Header -->
+    <div class="relative w-full h-72 shrink-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF0hWWaYlgqaHFtY241nfaTFvBJOYtOEsqVJ1MWLJsx11zI691qdpr6pR4BbaUrgTVBXQBgGkuzZEs0Otz9B0T1ufqlgytsuK2pNBxuHT6vd5PWlyDETD-wVc5LZZKivKDzsPMhYFor87XTlgZmZ0nIrI26HdM0tQ8CmmXEM6sOcikIVrONQh11lL9xsWbGWPgr2FB4R6JJC2z3WKMXRIEPSKT-zoZy3ga_MIcZ6Rpsia4Ijog1Bw4B-hfxQ" alt="Nasi Ayam Panggang dan Sayur" class="w-full h-full object-cover">
+      <div class="absolute top-0 inset-x-0 p-page-margin flex items-center justify-between">
+        <!-- COMPONENT: button-icon -->
+        <a href="../jelajahi-menu/JelajahiMenu.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Jelajahi Menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <button type="button" onclick="toggleFav(this)" aria-label="Simpan ke favorit" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span id="fav-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">favorite</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overlapping Detail Sheet -->
+    <main class="flex-1 -mt-6 rounded-t-2xl bg-light-surface-container-lowest px-page-margin pt-gutter-xl flex flex-col gap-section relative z-10">
+
+      <!-- Seller & Title Row -->
+      <section aria-label="Informasi Menu" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container-low text-light-primary px-3 py-1 rounded-full">Kantin Sehat FKM · Tersedia</span>
+          <span class="inline-flex items-center gap-1 text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-body-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">4.9 (128 ulasan)</span>
+          </span>
+        </div>
+
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Nasi Ayam Panggang + Sayur</h1>
+
+        <div class="flex items-center justify-between gap-gutter-md pt-1">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">Rp15.000</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 Porsi (±380 gram)</span>
+          </div>
+
+          <!-- Portion Stepper -->
+          <div class="inline-flex items-center gap-3 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1.5">
+            <button type="button" onclick="stepPortion(-1)" aria-label="Kurangi porsi" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <span id="portion-count" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums w-4 text-center">1</span>
+            <button type="button" onclick="stepPortion(1)" aria-label="Tambah porsi" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant inline-flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nutrition Grid -->
+      <section aria-label="Informasi Gizi" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Informasi Nilai Gizi</h2>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <div class="rounded-lg bg-light-tertiary-container text-light-on-tertiary-container p-gutter-md flex flex-col items-center text-center gap-0.5">
+            <span class="text-title-md" aria-hidden="true">🔥</span>
+            <span id="nut-kkal" data-design-text-token="title-md" class="font-headline text-title-md tabular-nums">520</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">kkal</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low text-light-on-surface p-gutter-md flex flex-col items-center text-center gap-0.5">
+            <span class="text-title-md" aria-hidden="true">💪</span>
+            <span id="nut-pro" data-design-text-token="title-md" class="font-headline text-title-md tabular-nums">36g</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Protein</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low text-light-on-surface p-gutter-md flex flex-col items-center text-center gap-0.5">
+            <span class="text-title-md" aria-hidden="true">🍚</span>
+            <span id="nut-karbo" data-design-text-token="title-md" class="font-headline text-title-md tabular-nums">54g</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Karbo</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low text-light-on-surface p-gutter-md flex flex-col items-center text-center gap-0.5">
+            <span class="text-title-md" aria-hidden="true">🥑</span>
+            <span id="nut-lemak" data-design-text-token="title-md" class="font-headline text-title-md tabular-nums">14g</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lemak</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ingredients & Composition -->
+      <section aria-label="Bahan dan Komposisi" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bahan &amp; Komposisi</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Dada ayam panggang bumbu rempah tanpa kulit, nasi putih/merah pulen, tumis buncis dan wortel segar dengan sedikit minyak zaitun.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm bg-light-surface-container-low text-light-on-surface px-3 py-1 rounded-full">🍗 Dada Ayam 150g</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm bg-light-surface-container-low text-light-on-surface px-3 py-1 rounded-full">🍚 Nasi 150g</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm bg-lime-glow text-on-lime-glow px-3 py-1 rounded-full">🥦 Serat Sayur 80g</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm bg-light-tertiary-container text-light-on-tertiary-container px-3 py-1 rounded-full">🍊 Kaya Vitamin</span>
+        </div>
+      </section>
+
+      <!-- Confirmation Toast Feedback -->
+      <div id="log-feedback" hidden class="rounded-lg bg-light-surface-container-low border border-light-primary p-gutter-md flex items-center gap-gutter-sm text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Berhasil dicatat ke log kalori harianmu!</span>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md z-30 flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-primary -->
+      <button id="log-meal-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="confirmMeal()" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span id="log-btn-label" data-design-text-token="label-lg">Catat Sudah Dimakan (520 kkal)</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    let portion = 1;
+    function stepPortion(delta) {
+      portion = Math.max(1, Math.min(5, portion + delta));
+      document.getElementById('portion-count').textContent = portion;
+      document.getElementById('nut-kkal').textContent = 520 * portion;
+      document.getElementById('nut-pro').textContent = (36 * portion) + 'g';
+      document.getElementById('nut-karbo').textContent = (54 * portion) + 'g';
+      document.getElementById('nut-lemak').textContent = (14 * portion) + 'g';
+      document.getElementById('log-btn-label').textContent = 'Catat Sudah Dimakan (' + (520 * portion) + ' kkal)';
+    }
+    function toggleFav(btn) {
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      const icon = document.getElementById('fav-icon');
+      icon.style.fontVariationSettings = pressed ? "'FILL' 0" : "'FILL' 1";
+      btn.classList.toggle('text-light-error', !pressed);
+    }
+    function confirmMeal() {
+      document.getElementById('log-feedback').hidden = false;
+      const btn = document.getElementById('log-meal-btn');
+      btn.disabled = true;
+      btn.className = 'w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg opacity-80 cursor-not-allowed';
+      document.getElementById('log-btn-label').textContent = 'Sudah Dicatat ke Log Kalori';
+    }
+  </script>
+
+
+</body></html>

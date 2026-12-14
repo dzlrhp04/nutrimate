@@ -1,0 +1,364 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelajahi Menu — NutriMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'water-bright': '#2575FC',
+        'lime-glow': '#D9F99D',
+        'on-lime-glow': '#181D17',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#9A3500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#7F2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#7F2B00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Search Bar -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-md bg-light-surface sticky top-0 z-20">
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Jelajahi Menu</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Area Kampus</span>
+      </div>
+
+      <!-- COMPONENT: searchbar-standard -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault()" class="flex items-center gap-2 w-full">
+        <div class="relative flex-1 flex items-center">
+          <span class="material-symbols-outlined text-light-on-surface-variant text-headline-md absolute left-4 pointer-events-none" aria-hidden="true">search</span>
+          <input id="menu-search" type="search" aria-label="Cari menu sehat atau kantin" placeholder="Cari menu sehat, kantin..." oninput="filterMenus()" class="w-full pl-11 pr-4 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary">
+        </div>
+        <button type="button" aria-label="Filter menu" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-inverse-surface text-light-inverse-on-surface shrink-0 hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">tune</span>
+        </button>
+      </form>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Filter Kategori">
+        <button data-component-id="chip-action-active" data-component-type="chip" data-component-variant="action" type="button" data-cat="semua" onclick="selectCategory(&#39;semua&#39;, this)" aria-pressed="true" class="cat-chip inline-flex items-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 shadow-sm">
+          <span data-design-text-token="label-lg">Semua</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-cat="hemat" onclick="selectCategory(&#39;hemat&#39;, this)" aria-pressed="false" class="cat-chip inline-flex items-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Hemat (&lt;Rp15rb)</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-cat="protein" onclick="selectCategory(&#39;protein&#39;, this)" aria-pressed="false" class="cat-chip inline-flex items-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Tinggi Protein</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" data-cat="rendah-kalori" onclick="selectCategory(&#39;rendah-kalori&#39;, this)" aria-pressed="false" class="cat-chip inline-flex items-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Rendah Kalori</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Food Marketplace Cards -->
+    <main class="flex-1 px-page-margin flex flex-col gap-gutter-lg pt-gutter-sm">
+
+      <!-- Pastel Emoji Category Highlights -->
+      <section aria-label="Kategori Pilihan" class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" onclick="selectCategory(&#39;semua&#39;, document.querySelector(&#39;.cat-chip&#39;))" class="rounded-xl bg-light-surface-container-low p-gutter-md flex flex-col items-center gap-1.5 text-center border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="text-headline-lg-mobile" aria-hidden="true">🥗</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Makanan Sehat</span>
+        </button>
+        <button type="button" onclick="selectCategory(&#39;rendah-kalori&#39;, document.querySelectorAll(&#39;.cat-chip&#39;)[3])" class="rounded-xl bg-lime-glow p-gutter-md flex flex-col items-center gap-1.5 text-center border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="text-headline-lg-mobile" aria-hidden="true">🥑</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-lime-glow">Buah &amp; Sayur</span>
+        </button>
+        <button type="button" onclick="selectCategory(&#39;hemat&#39;, document.querySelectorAll(&#39;.cat-chip&#39;)[1])" class="rounded-xl bg-light-tertiary-container p-gutter-md flex flex-col items-center gap-1.5 text-center border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="text-headline-lg-mobile" aria-hidden="true">🍱</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary-container">Paket Hemat</span>
+        </button>
+      </section>
+
+      <div id="menu-list" class="flex flex-col gap-gutter-lg">
+
+        <!-- Card 1: Nasi Ayam Panggang + Sayur -->
+        <a href="../detail-makanan/DetailMakanan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-tags="semua hemat protein" data-name="nasi ayam panggang sayur kantin sehat fkm" class="menu-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF0hWWaYlgqaHFtY241nfaTFvBJOYtOEsqVJ1MWLJsx11zI691qdpr6pR4BbaUrgTVBXQBgGkuzZEs0Otz9B0T1ufqlgytsuK2pNBxuHT6vd5PWlyDETD-wVc5LZZKivKDzsPMhYFor87XTlgZmZ0nIrI26HdM0tQ8CmmXEM6sOcikIVrONQh11lL9xsWbGWPgr2FB4R6JJC2z3WKMXRIEPSKT-zoZy3ga_MIcZ6Rpsia4Ijog1Bw4B-hfxQ" alt="Nasi Ayam Panggang dan Sayur" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-2">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kantin Sehat FKM · 0,3 km</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nasi Ayam Panggang + Sayur</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 rounded-full shrink-0 tabular-nums">520 kkal</span>
+            </header>
+            <div class="flex items-center justify-between pt-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">Rp15.000</span>
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">4.9 (128) · 10 mnt</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: Nasi Pecel + Telur -->
+        <a href="../detail-makanan/DetailMakanan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-tags="semua hemat rendah-kalori" data-name="nasi pecel telur warung gizi bu sari" class="menu-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-XJopepwIitgwyH02eI3qdSCzNkRfrFwgkOnJxPAlre7mTShdX0MqWgUSTflU5_OI2-JvHz3EKU114BHV339Dz_tYDdHnZPgsE-RSZSEJujxpRcmRnOSnKwabKGZtxeHQ757jl2-uQFi6keUJgB03a1Dp3wGC7cXen_RLbyZny3CvuQ4iHcYXyoOfabuxVR-BFpmNS0hUht98dLvcFdD03Lrib05s8sYiYLNdkBD1HWbjSZg8ggLQsys" alt="Nasi Pecel dan Telur" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-2">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Warung Gizi Bu Sari · 0,5 km</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nasi Pecel + Telur</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 rounded-full shrink-0 tabular-nums">450 kkal</span>
+            </header>
+            <div class="flex items-center justify-between pt-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">Rp12.000</span>
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">4.8 (94) · 8 mnt</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Nasi Ikan + Tumis Kangkung -->
+        <a href="../detail-makanan/DetailMakanan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-tags="semua protein rendah-kalori" data-name="nasi ikan tumis kangkung dapur kampus sejahtera" class="menu-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGdIMDc670z4GTmToPhjZ8ShhW_vduqYKKOlz8308ot4vb3IgXWYPD7XJVIdFZOFvfIGH_GtexMPs3fl1nyfe88Y5d4QvuJyXgv5SD-QNENJyUUA-CC8wuAv3pzUQ7U7VMm5CK-MGdwT_fyZC8VCsFekYTUwF9aObAh_uHalAJeBEazp5Jm65u5XHwn1HK-21G_2DEFLUKBpwDPfTZgtU4vVUb8bB9W6fGA8psA4hN6wZqK_jRzzEYUw" alt="Nasi Ikan dan Tumis Kangkung" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-2">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dapur Kampus Sejahtera · 0,4 km</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nasi Ikan + Tumis Kangkung</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 rounded-full shrink-0 tabular-nums">430 kkal</span>
+            </header>
+            <div class="flex items-center justify-between pt-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">Rp17.000</span>
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">4.9 (76) · 12 mnt</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: Soto Ayam Bening -->
+        <a href="../detail-makanan/DetailMakanan.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-tags="semua hemat rendah-kalori" data-name="soto ayam bening tanpa santan kantin teknik" class="menu-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col hover:border-light-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsOxUD3TyZTQF-ZpAlQlkUravP_ecxXwYRTMTXuNLvlUr-aapdW1ozQL451YR3ES8tl3kUz-o6fnzkaKAJsHNNJuBtu8izRIX_7JzDiifBvbKFsTN94S-TGwgArn5z7vzC_ftFeB1EWzRmHZ8YT1NNQhTKgXJzWUzPLnIdbtkJn6jhIdqsDFRlLlUtArarN7HKmHzXFjUymwBjWV84q9l2CxSPny1j1Ue9MHNqgmGzcS8bAqkqumRYsA" alt="Soto Ayam Bening Tanpa Santan" class="w-full h-44 object-cover">
+          <div class="p-gutter-lg flex flex-col gap-2">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kantin Teknik · 0,6 km</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Soto Ayam Bening Tanpa Santan</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-2.5 py-1 rounded-full shrink-0 tabular-nums">340 kkal</span>
+            </header>
+            <div class="flex items-center justify-between pt-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary tabular-nums">Rp13.000</span>
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">4.7 (62) · 7 mnt</span>
+              </span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+    </main>
+
+    <!-- Shared Android Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../beranda/Beranda.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+          </a>
+        </li>
+        <li>
+          <a href="../jelajahi-menu/JelajahiMenu.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-light-primary">
+            <span class="px-3 py-1 rounded-full bg-light-surface-container-low inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant_menu</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Jelajahi</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pelacak-kalori/PelacakKalori.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_fire_department</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Kalori</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pelacak-air/PelacakAirMinum.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Air Minum</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profil" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let activeCat = 'semua';
+    function selectCategory(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-chip').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        el.className = 'cat-chip inline-flex items-center px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg shrink-0 hover:bg-light-surface-container-low transition-colors duration-state-change';
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.className = 'cat-chip inline-flex items-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 shadow-sm';
+      filterMenus();
+    }
+    function filterMenus() {
+      const q = (document.getElementById('menu-search').value || '').toLowerCase().trim();
+      document.querySelectorAll('.menu-card').forEach(card => {
+        const tags = card.getAttribute('data-tags') || '';
+        const name = card.getAttribute('data-name') || '';
+        const matchCat = tags.includes(activeCat);
+        const matchQ = !q || name.includes(q);
+        card.hidden = !(matchCat && matchQ);
+      });
+    }
+  </script>
+
+
+</body></html>

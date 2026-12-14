@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/drawer_home"
+            android:icon="@drawable/ic_home"
+            android:title="Beranda" />
+        <item
+            android:id="@+id/drawer_explore"
+            android:icon="@drawable/ic_restaurant"
+            android:title="Jelajahi Makanan" />
+        <item
+            android:id="@+id/drawer_calorie"
+            android:icon="@drawable/ic_fire"
+            android:title="Tracker Kalori" />
+        <item
+            android:id="@+id/drawer_water"
+            android:icon="@drawable/ic_water"
+            android:title="Tracker Air Minum" />
+        <item
+            android:id="@+id/drawer_schedule"
+            android:icon="@drawable/ic_calendar"
+            android:title="Jadwal Makan" />
+        <item
+            android:id="@+id/drawer_profile"
+            android:icon="@drawable/ic_person"
+            android:title="Profil" />
+    </group>
+    <item
+        android:id="@+id/drawer_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="Keluar" />
+</menu>

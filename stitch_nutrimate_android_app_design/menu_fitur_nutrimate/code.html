@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Fitur — NutriMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'water-bright': '#2575FC',
+        'lime-glow': '#D9F99D',
+        'on-lime-glow': '#181D17',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#9A3500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#7F2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#7F2B00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Semua Fitur</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Akses cepat ke seluruh layanan NutriMate</span>
+      </div>
+      <span class="w-10 h-10 rounded-xl bg-lime-glow inline-flex items-center justify-center text-headline-md" aria-hidden="true">🥑</span>
+    </header>
+
+    <main class="flex-1 px-page-margin flex flex-col gap-gutter-md">
+
+      <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <a href="../beranda/Beranda.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-light-surface-container-low inline-flex items-center justify-center text-headline-md" aria-hidden="true">🏠</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Beranda</span>
+        </a>
+
+        <a href="../jelajahi-menu/JelajahiMenu.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-lime-glow inline-flex items-center justify-center text-headline-md" aria-hidden="true">🥗</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Rekomendasi Makanan</span>
+        </a>
+
+        <a href="../jelajahi-menu/JelajahiMenu.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-light-tertiary-container inline-flex items-center justify-center text-headline-md" aria-hidden="true">🍱</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Jelajahi Menu</span>
+        </a>
+
+        <a href="../catat-makanan/CatatMakanan.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-light-tertiary-container inline-flex items-center justify-center text-headline-md" aria-hidden="true">📓</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Catatan Makanan</span>
+        </a>
+
+        <a href="../pelacak-kalori/PelacakKalori.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-light-tertiary-container inline-flex items-center justify-center text-headline-md" aria-hidden="true">🔥</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Pelacak Kalori</span>
+        </a>
+
+        <a href="../pelacak-kalori/PelacakKalori.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-lime-glow inline-flex items-center justify-center text-headline-md" aria-hidden="true">💪</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Nutrisi Harian</span>
+        </a>
+
+        <a href="../pelacak-air/PelacakAirMinum.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-secondary">
+          <span class="w-11 h-11 rounded-lg bg-light-secondary-container inline-flex items-center justify-center text-headline-md" aria-hidden="true">💧</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Pelacak Air Minum</span>
+        </a>
+
+        <a href="../jadwal-makan/JadwalMakan.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-light-surface-container-low inline-flex items-center justify-center text-headline-md" aria-hidden="true">⏰</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Pengingat Makan</span>
+        </a>
+
+        <a href="../profil/Profil.html" class="h-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col items-center justify-center gap-2 text-center shadow-sm hover:border-light-primary">
+          <span class="w-11 h-11 rounded-lg bg-light-surface-container-low inline-flex items-center justify-center text-headline-md" aria-hidden="true">👤</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Profil</span>
+        </a>
+      </div>
+
+      <!-- Seller Mode Shortcut Card -->
+      <a href="../penjual-menu/DaftarMenuPenjual.html" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:border-light-primary">
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-11 h-11 rounded-lg bg-light-tertiary-container inline-flex items-center justify-center text-headline-md shrink-0" aria-hidden="true">🏪</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mode Penjual Kantin</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kelola daftar menu &amp; ketersediaan</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_forward</span>
+      </a>
+
+    </main>
+
+    <!-- Shared Android Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../beranda/Beranda.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+          </a>
+        </li>
+        <li>
+          <a href="../jelajahi-menu/JelajahiMenu.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant_menu</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Jelajahi</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pelacak-kalori/PelacakKalori.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_fire_department</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Kalori</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pelacak-air/PelacakAirMinum.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Air Minum</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profil/Profil.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

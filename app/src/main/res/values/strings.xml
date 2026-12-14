@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">NutriMate</string>
+    <string name="splash_badge">Android Companion App</string>
+    <string name="splash_tagline">Smart Healthy Food &amp; Lifestyle Companion</string>
+    <string name="splash_footer">Teman Hidup Sehat Mahasiswa</string>
+    <string name="splash_logo_content_description">Logo NutriMate</string>
+
+    <!-- Strings used by the synced Stitch-derived login screen -->
+    <string name="login_logo_description">Logo NutriMate</string>
+    <string name="login_title">Masuk ke NutriMate</string>
+    <string name="login_subtitle">Senja makan enak, badan tetap sehat. Yuk lanjutkan perjalanan gizimu.</string>
+    <string name="login_email_label">Email</string>
+    <string name="login_email_hint">nama@mahasiswa.ac.id</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_hint">Masukkan password</string>
+    <string name="login_show_password">Tampilkan password</string>
+    <string name="login_hide_password">Sembunyikan password</string>
+    <string name="login_button">Masuk</string>
+    <string name="login_quick_role">Masuk cepat sebagai</string>
+    <string name="login_role_student">Mahasiswa</string>
+    <string name="login_role_seller">Penjual</string>
+    <string name="login_no_account">Belum punya akun?</string>
+    <string name="login_register_now">Daftar sekarang</string>
+    <string name="login_screen_not_ready">Halaman ini belum tersedia</string>
+
+    <!-- Food emoji labels shared with the login header (UTF-16 escapes keep the XML encoding-safe) -->
+    <string name="splash_emoji_egg">\uD83C\uDF73</string>
+    <string name="splash_emoji_salad">\uD83E\uDD57</string>
+    <string name="splash_emoji_water">\uD83D\uDCA7</string>
+    <string name="splash_emoji_avocado">\uD83E\uDD51</string>
+    <string name="splash_emoji_bento">\uD83C\uDF71</string>
+    <string name="splash_emoji_stew">\uD83C\uDF72</string>
+    <string name="splash_emoji_apple">\uD83C\uDF4E</string>
+</resources>

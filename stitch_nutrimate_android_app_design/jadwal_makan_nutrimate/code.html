@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Makan — NutriMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'water-bright': '#2575FC',
+        'lime-glow': '#D9F99D',
+        'on-lime-glow': '#181D17',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#9A3500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#7F2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#7F2B00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <!-- COMPONENT: button-icon -->
+        <a href="../beranda/Beranda.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Jadwal Makan</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pengingat &amp; Distribusi Kalori</span>
+        </div>
+      </div>
+
+      <a href="#pengaturan-notifikasi" aria-label="Pengaturan Notifikasi" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-page-margin flex flex-col gap-section">
+
+      <!-- Daily Calorie Target & Distribution Card -->
+      <section aria-label="Target dan Distribusi Kalori" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Target Kalori Harian</span>
+            <span id="daily-target-display" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary tabular-nums">2.000 kkal</span>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-1">
+            <button type="button" onclick="adjustDailyTarget(-100)" aria-label="Kurangi target 100 kkal" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+            </button>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">100</span>
+            <button type="button" onclick="adjustDailyTarget(100)" aria-label="Tambah target 100 kkal" class="w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface inline-flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stacked Distribution Bar -->
+        <div class="flex flex-col gap-1.5">
+          <div class="w-full h-3 rounded-full overflow-hidden flex gap-0.5 bg-light-surface-container">
+            <div class="h-full bg-light-primary" style="width: 25%;" title="Sarapan 25%"></div>
+            <div class="h-full bg-light-primary-container" style="width: 35%;" title="Makan Siang 35%"></div>
+            <div class="h-full bg-light-secondary" style="width: 30%;" title="Makan Malam 30%"></div>
+            <div class="h-full bg-warning" style="width: 10%;" title="Camilan 10%"></div>
+          </div>
+          <div class="grid grid-cols-4 gap-1 text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Pagi 25%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">Siang 35%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums">Malam 30%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary tabular-nums">Camilan 10%</span>
+          </div>
+        </div>
+
+        <!-- Live Daily Nutrition Totals -->
+        <div class="grid grid-cols-4 gap-gutter-sm pt-2 border-t border-light-outline-variant">
+          <div class="rounded-lg bg-light-tertiary-container p-2 flex flex-col items-center text-center">
+            <span class="text-body-md" aria-hidden="true">🔥</span>
+            <span id="tot-kkal" data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-tertiary-container tabular-nums">1.250</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-tertiary-container">kkal</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low p-2 flex flex-col items-center text-center">
+            <span class="text-body-md" aria-hidden="true">💪</span>
+            <span id="tot-pro" data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface tabular-nums">68g</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Protein</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low p-2 flex flex-col items-center text-center">
+            <span class="text-body-md" aria-hidden="true">🍚</span>
+            <span id="tot-karbo" data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface tabular-nums">145g</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Karbo</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low p-2 flex flex-col items-center text-center">
+            <span class="text-body-md" aria-hidden="true">🥑</span>
+            <span id="tot-lemak" data-design-text-token="label-lg" class="font-headline text-label-lg text-light-on-surface tabular-nums">38g</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Lemak</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meal Schedule Cards -->
+      <section aria-label="Jadwal Pengingat Makan" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Jadwal Makan Hari Ini</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary">4 jadwal</span>
+        </div>
+
+        <!-- 1. Sarapan (Completed) -->
+        <article id="meal-sarapan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-lg bg-lime-glow inline-flex items-center justify-center text-headline-md shrink-0" aria-hidden="true">🍳</span>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sarapan</h3>
+                <div class="flex items-center gap-1.5">
+                  <input type="time" value="07:00" aria-label="Waktu pengingat Sarapan" class="text-body-sm font-body text-light-on-surface-variant bg-transparent border-0 p-0 focus:ring-0 tabular-nums">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WIB</span>
+                </div>
+              </div>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked aria-label="Aktifkan pengingat Sarapan" class="sr-only peer">
+              <div class="w-11 h-6 bg-light-surface-container-high peer-checked:bg-light-primary rounded-full relative transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </header>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Asupan: <strong class="text-light-on-surface tabular-nums">300 kkal</strong></span>
+              <span id="target-sarapan" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Target: 500 kkal (25%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 60%;"></div>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="toggleMealDone(&#39;sarapan&#39;, 0, 0, 0, 0, this)" data-done="true" class="flex-1 py-2 px-3 rounded-full bg-light-surface-container-low text-light-primary border border-light-primary font-label text-label-sm inline-flex items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm">Selesai</span>
+            </button>
+            <a href="../jelajahi-menu/JelajahiMenu.html" class="flex-1 py-2 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm inline-flex items-center justify-center gap-1 hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Catat Makanan</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 2. Makan Siang (Upcoming) -->
+        <article id="meal-siang" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border-2 border-light-primary p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-lg bg-light-tertiary-container inline-flex items-center justify-center text-headline-md shrink-0" aria-hidden="true">🍱</span>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Makan Siang</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container-low text-light-primary px-2 py-0.5 rounded-full">Berikutnya</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="time" value="12:00" aria-label="Waktu pengingat Makan Siang" class="text-body-sm font-body text-light-on-surface-variant bg-transparent border-0 p-0 focus:ring-0 tabular-nums">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WIB</span>
+                </div>
+              </div>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked aria-label="Aktifkan pengingat Makan Siang" class="sr-only peer">
+              <div class="w-11 h-6 bg-light-surface-container-high peer-checked:bg-light-primary rounded-full relative transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </header>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Asupan: <strong id="actual-siang" class="text-light-on-surface tabular-nums">520 kkal</strong></span>
+              <span id="target-siang" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Target: 700 kkal (35%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="bar-siang" class="h-full rounded-full bg-light-primary transition-all duration-surface-enter" style="width: 74%;"></div>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="toggleMealDone(&#39;siang&#39;, 180, 12, 22, 5, this)" data-done="false" class="flex-1 py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">task_alt</span>
+              <span data-design-text-token="label-sm">Tandai Selesai</span>
+            </button>
+            <a href="../jelajahi-menu/JelajahiMenu.html" class="flex-1 py-2 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm inline-flex items-center justify-center gap-1 hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Catat Makanan</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 3. Makan Malam -->
+        <article id="meal-malam" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-lg bg-light-secondary-container inline-flex items-center justify-center text-headline-md shrink-0" aria-hidden="true">🍲</span>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Makan Malam</h3>
+                <div class="flex items-center gap-1.5">
+                  <input type="time" value="18:30" aria-label="Waktu pengingat Makan Malam" class="text-body-sm font-body text-light-on-surface-variant bg-transparent border-0 p-0 focus:ring-0 tabular-nums">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WIB</span>
+                </div>
+              </div>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked aria-label="Aktifkan pengingat Makan Malam" class="sr-only peer">
+              <div class="w-11 h-6 bg-light-surface-container-high peer-checked:bg-light-primary rounded-full relative transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </header>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Asupan: <strong id="actual-malam" class="text-light-on-surface tabular-nums">430 kkal</strong></span>
+              <span id="target-malam" data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary tabular-nums">Target: 600 kkal (30%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="bar-malam" class="h-full rounded-full bg-light-secondary transition-all duration-surface-enter" style="width: 72%;"></div>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="toggleMealDone(&#39;malam&#39;, 170, 14, 18, 4, this)" data-done="false" class="flex-1 py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">task_alt</span>
+              <span data-design-text-token="label-sm">Tandai Selesai</span>
+            </button>
+            <a href="../jelajahi-menu/JelajahiMenu.html" class="flex-1 py-2 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm inline-flex items-center justify-center gap-1 hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Catat Makanan</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- 4. Camilan (Optional) -->
+        <article id="meal-camilan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-11 h-11 rounded-lg bg-light-surface-container-low inline-flex items-center justify-center text-headline-md shrink-0" aria-hidden="true">🍎</span>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Camilan</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-surface-container-low text-light-on-surface-variant px-2 py-0.5 rounded-full">Opsional</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="time" value="15:30" aria-label="Waktu pengingat Camilan" class="text-body-sm font-body text-light-on-surface-variant bg-transparent border-0 p-0 focus:ring-0 tabular-nums">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">WIB</span>
+                </div>
+              </div>
+            </div>
+            <label class="inline-flex items-center cursor-pointer">
+              <input type="checkbox" aria-label="Aktifkan pengingat Camilan" class="sr-only peer">
+              <div class="w-11 h-6 bg-light-surface-container-high peer-checked:bg-light-primary rounded-full relative transition-colors duration-state-change after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+            </label>
+          </header>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Asupan: <strong id="actual-camilan" class="text-light-on-surface tabular-nums">0 kkal</strong></span>
+              <span id="target-camilan" data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary tabular-nums">Target: 200 kkal (10%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="bar-camilan" class="h-full rounded-full bg-warning transition-all duration-surface-enter" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-2 pt-1">
+            <button type="button" onclick="toggleMealDone(&#39;camilan&#39;, 150, 4, 24, 5, this)" data-done="false" class="flex-1 py-2 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-1 shadow-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">task_alt</span>
+              <span data-design-text-token="label-sm">Tandai Selesai</span>
+            </button>
+            <a href="../jelajahi-menu/JelajahiMenu.html" class="flex-1 py-2 px-3 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm inline-flex items-center justify-center gap-1 hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Catat Makanan</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Notification Settings -->
+      <section id="pengaturan-notifikasi" aria-label="Pengaturan Notifikasi" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pengaturan Notifikasi</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Suara &amp; Getar Pengingat</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bunyikan nada lembut saat jadwal makan tiba</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex items-center justify-between gap-2 cursor-pointer">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pengingat 15 Menit Sebelumnya</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bantu siapkan makanan di sela jadwal kuliah</span>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Android Notification Previews -->
+      <section aria-label="Contoh Notifikasi Pengingat" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Pratinjau Notifikasi</h2>
+
+        <!-- Breakfast Notification -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-lime-glow inline-flex items-center justify-center text-body-md" aria-hidden="true">🍳</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Waktunya Sarapan!</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">07:00 WIB</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Selamat pagi, Raka! Yuk sarapan sehat (target 500 kkal) biar fokus kuliah pagi.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="../jelajahi-menu/JelajahiMenu.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary bg-light-surface-container-low px-3 py-1.5 rounded-full">Catat Makanan</a>
+            <a href="../pelacak-kalori/PelacakKalori.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-3 py-1.5 rounded-full">Buka Buku Harian</a>
+          </div>
+        </article>
+
+        <!-- Lunch Notification -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-light-tertiary-container inline-flex items-center justify-center text-body-md" aria-hidden="true">🍱</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Waktunya Makan Siang!</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">12:00 WIB</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Jam makan siang tiba! Yuk pilih menu bergizi di kantin kampus (target 700 kkal).</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="../jelajahi-menu/JelajahiMenu.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary bg-light-surface-container-low px-3 py-1.5 rounded-full">Catat Makanan</a>
+            <a href="../pelacak-kalori/PelacakKalori.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-3 py-1.5 rounded-full">Buka Buku Harian</a>
+          </div>
+        </article>
+
+        <!-- Dinner Notification -->
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-light-secondary-container inline-flex items-center justify-center text-body-md" aria-hidden="true">🍲</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Waktunya Makan Malam!</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18:30 WIB</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Waktunya makan malam seimbang! Jatah kalorimu untuk makan malam adalah 600 kkal.</p>
+          <div class="flex items-center gap-2 pt-1">
+            <a href="../jelajahi-menu/JelajahiMenu.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary bg-light-surface-container-low px-3 py-1.5 rounded-full">Catat Makanan</a>
+            <a href="../pelacak-kalori/PelacakKalori.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-3 py-1.5 rounded-full">Buka Buku Harian</a>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Android Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../beranda/Beranda.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Beranda</span>
+          </a>
+        </li>
+        <li>
+          <a href="../jelajahi-menu/JelajahiMenu.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant_menu</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Jelajahi</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pelacak-kalori/PelacakKalori.html" aria-current="page" class="flex flex-col items-center gap-1 py-1 text-light-primary">
+            <span class="px-3 py-1 rounded-full bg-light-surface-container-low inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Kalori</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pelacak-air/PelacakAirMinum.html" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-secondary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Air Minum</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profil" class="flex flex-col items-center gap-1 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="px-3 py-1 rounded-full inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Profil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    let dailyTarget = 2000;
+    let totals = { kkal: 1250, pro: 68, karbo: 145, lemak: 38 };
+
+    function adjustDailyTarget(delta) {
+      dailyTarget = Math.max(1200, Math.min(3500, dailyTarget + delta));
+      document.getElementById('daily-target-display').textContent = dailyTarget.toLocaleString('id-ID') + ' kkal';
+      document.getElementById('target-sarapan').textContent = 'Target: ' + Math.round(dailyTarget * 0.25) + ' kkal (25%)';
+      document.getElementById('target-siang').textContent = 'Target: ' + Math.round(dailyTarget * 0.35) + ' kkal (35%)';
+      document.getElementById('target-malam').textContent = 'Target: ' + Math.round(dailyTarget * 0.30) + ' kkal (30%)';
+      document.getElementById('target-camilan').textContent = 'Target: ' + Math.round(dailyTarget * 0.10) + ' kkal (10%)';
+    }
+
+    function toggleMealDone(meal, addKkal, addPro, addKarbo, addLemak, btn) {
+      if (btn.getAttribute('data-done') === 'true') return;
+      btn.setAttribute('data-done', 'true');
+      btn.className = 'flex-1 py-2 px-3 rounded-full bg-light-surface-container-low text-light-primary border border-light-primary font-label text-label-sm inline-flex items-center justify-center gap-1';
+      btn.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span><span data-design-text-token="label-sm">Selesai</span>';
+
+      totals.kkal += addKkal;
+      totals.pro += addPro;
+      totals.karbo += addKarbo;
+      totals.lemak += addLemak;
+      document.getElementById('tot-kkal').textContent = totals.kkal.toLocaleString('id-ID');
+      document.getElementById('tot-pro').textContent = totals.pro + 'g';
+      document.getElementById('tot-karbo').textContent = totals.karbo + 'g';
+      document.getElementById('tot-lemak').textContent = totals.lemak + 'g';
+
+      const actualEl = document.getElementById('actual-' + meal);
+      const barEl = document.getElementById('bar-' + meal);
+      if (actualEl) {
+        const current = parseInt(actualEl.textContent, 10) || 0;
+        actualEl.textContent = (current + addKkal) + ' kkal';
+      }
+      if (barEl) {
+        barEl.style.width = '100%';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_surface"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    tools:context=".fragments.seller.SellerMenuFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/rubik_semibold"
+                    android:text="Menu Saya"
+                    android:textColor="@color/light_on_surface"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/tvSellerMenuSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:text="Kelola menu sehatmu di sini"
+                    android:textColor="@color/light_on_surface_variant"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnSellerMenuOpenDrawer"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle_white"
+                android:contentDescription="Buka menu"
+                android:padding="11dp"
+                android:src="@drawable/ic_menu"
+                app:tint="@color/light_on_surface" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etSellerSearch"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/light_on_surface_variant"
+                android:fontFamily="@font/plus_jakarta_sans_regular"
+                android:hint="Cari menu kamu..."
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/light_on_surface"
+                android:textColorHint="@color/light_on_surface_variant"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSellerAddMenuTop"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:text="+ Menu"
+                android:textAllCaps="false"
+                android:textColor="@color/light_on_primary"
+                android:textSize="12sp"
+                app:backgroundTint="@color/light_primary"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_add"
+                app:iconSize="16dp"
+                app:iconTint="@color/light_on_primary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSellerMenuCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:text="0 menu terdaftar"
+            android:textColor="@color/light_on_surface"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvSellerMenuEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:gravity="center"
+            android:text="Belum ada menu yang cocok.\nTambahkan menu baru atau ubah kata kunci pencarian. 🍱"
+            android:textColor="@color/light_on_surface_variant"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSellerMenus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSellerAddMenuBottom"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="+ Tambah Menu Baru"
+            android:textAllCaps="false"
+            android:textColor="@color/light_on_primary"
+            app:backgroundTint="@color/light_primary"
+            app:cornerRadius="25dp"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/light_on_primary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

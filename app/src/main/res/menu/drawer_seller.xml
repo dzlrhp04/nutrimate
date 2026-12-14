@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/drawer_seller_dashboard"
+            android:icon="@drawable/ic_home"
+            android:title="Dasbor Penjual" />
+        <item
+            android:id="@+id/drawer_seller_menu"
+            android:icon="@drawable/ic_store"
+            android:title="Menu Saya" />
+        <item
+            android:id="@+id/drawer_seller_add"
+            android:icon="@drawable/ic_add"
+            android:title="Tambah Menu" />
+        <item
+            android:id="@+id/drawer_seller_profile"
+            android:icon="@drawable/ic_person"
+            android:title="Profil Penjual" />
+    </group>
+    <item
+        android:id="@+id/drawer_seller_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="Keluar" />
+</menu>

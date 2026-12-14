@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Menu Penjual — NutriMate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'water-bright': '#2575FC',
+        'lime-glow': '#D9F99D',
+        'on-lime-glow': '#181D17',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F2FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#9A3500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#7F2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#F6FBF2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-on-surface': '#181D17',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#004B73',
+        'dark-on-secondary-container': '#CCE5FF',
+        'dark-tertiary': '#FFB599',
+        'dark-on-tertiary': '#5A1C00',
+        'dark-tertiary-container': '#7F2B00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-on-surface': '#DFE4DB',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;family=Rubik:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../penjual-menu/DaftarMenuPenjual.html" aria-label="Kembali ke Menu Saya" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Edit Menu</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Perbarui informasi menu yang sudah ada</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm bg-light-tertiary-container text-light-on-tertiary-container px-3 py-1 rounded-full">Mode Edit</span>
+    </header>
+
+    <main class="flex-1 px-page-margin flex flex-col gap-gutter-lg">
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;edit-saved&#39;).hidden = false;" class="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+
+        <!-- Existing Food Photo -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Foto Makanan Saat Ini</span>
+          <div class="relative rounded-xl overflow-hidden h-40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAF0hWWaYlgqaHFtY241nfaTFvBJOYtOEsqVJ1MWLJsx11zI691qdpr6pR4BbaUrgTVBXQBgGkuzZEs0Otz9B0T1ufqlgytsuK2pNBxuHT6vd5PWlyDETD-wVc5LZZKivKDzsPMhYFor87XTlgZmZ0nIrI26HdM0tQ8CmmXEM6sOcikIVrONQh11lL9xsWbGWPgr2FB4R6JJC2z3WKMXRIEPSKT-zoZy3ga_MIcZ6Rpsia4Ijog1Bw4B-hfxQ" alt="Nasi Ayam Panggang + Sayur" class="w-full h-full object-cover">
+            <label class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm shadow-sm cursor-pointer inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              <span>Ganti Foto</span>
+              <input type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="edit-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nama Menu</label>
+          <input id="edit-name" type="text" required value="Nasi Ayam Panggang + Sayur" class="w-full px-4 py-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-price" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Harga (Rp)</label>
+            <input id="edit-price" type="number" required value="15000" class="w-full px-4 py-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-portion" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Ukuran Porsi</label>
+            <input id="edit-portion" type="text" required value="1 Porsi (380g)" class="w-full px-4 py-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="edit-desc" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Deskripsi Singkat</label>
+          <textarea id="edit-desc" rows="2" class="w-full px-4 py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">Dada ayam panggang bumbu rempah tanpa kulit dengan nasi pulen dan tumis sayuran segar.</textarea>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="edit-ing" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Bahan &amp; Komposisi</label>
+          <input id="edit-ing" type="text" required value="Dada ayam 150g, nasi 150g, buncis &amp; wortel 80g" class="w-full px-4 py-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-kkal" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">🔥 Kalori (kkal)</label>
+            <input id="edit-kkal" type="number" required value="520" class="w-full px-4 py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-pro" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">💪 Protein (g)</label>
+            <input id="edit-pro" type="number" required value="36" class="w-full px-4 py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-carb" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">🍚 Karbohidrat (g)</label>
+            <input id="edit-carb" type="number" required value="54" class="w-full px-4 py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="edit-fat" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">🥑 Lemak (g)</label>
+            <input id="edit-fat" type="number" required value="14" class="w-full px-4 py-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <label class="flex items-center justify-between gap-2 pt-1 cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Tersedia untuk Dipesan</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+        </label>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-2 py-3.5 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Simpan Perubahan</span>
+        </button>
+      </form>
+
+      <div id="edit-saved" hidden class="rounded-xl bg-lime-glow text-on-lime-glow p-gutter-md flex items-center justify-between gap-2 shadow-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">✅ Perubahan menu berhasil disimpan!</span>
+        <a href="../penjual-menu/DaftarMenuPenjual.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary underline">Kembali</a>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

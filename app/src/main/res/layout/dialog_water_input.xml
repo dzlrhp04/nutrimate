@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="4dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="4dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/plus_jakarta_sans_regular"
+        android:text="Jumlah air minum (ml)"
+        android:textColor="@color/light_on_surface_variant"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/etWaterAmount"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_input_field"
+        android:fontFamily="@font/plus_jakarta_sans_semibold"
+        android:hint="250"
+        android:inputType="number"
+        android:maxLength="4"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="@color/light_on_surface"
+        android:textColorHint="@color/light_outline"
+        android:textSize="16sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPreset250"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:text="+250"
+            android:textAllCaps="false"
+            android:textColor="@color/light_secondary"
+            android:textSize="12sp"
+            app:cornerRadius="20dp"
+            app:strokeColor="@color/light_secondary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPreset500"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:text="+500"
+            android:textAllCaps="false"
+            android:textColor="@color/light_secondary"
+            android:textSize="12sp"
+            app:cornerRadius="20dp"
+            app:strokeColor="@color/light_secondary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPreset1000"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:text="+1000"
+            android:textAllCaps="false"
+            android:textColor="@color/light_secondary"
+            android:textSize="12sp"
+            app:cornerRadius="20dp"
+            app:strokeColor="@color/light_secondary" />
+    </LinearLayout>
+</LinearLayout>
