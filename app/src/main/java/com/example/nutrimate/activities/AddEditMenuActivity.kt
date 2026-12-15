@@ -57,13 +57,17 @@ class AddEditMenuActivity : AppCompatActivity() {
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@registerForActivityResult
-        val savedPath = ImageUtils.copyToInternalStorage(this, uri)
-        if (savedPath == null) {
-            Toast.makeText(this, "Foto gagal disimpan, coba foto lain", Toast.LENGTH_SHORT).show()
-            return@registerForActivityResult
+        lifecycleScope.launch {
+            val savedPath = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                ImageUtils.copyToInternalStorage(this@AddEditMenuActivity, uri)
+            }
+            if (savedPath == null) {
+                Toast.makeText(this@AddEditMenuActivity, "Foto gagal disimpan, coba foto lain", Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            selectedImagePath = savedPath
+            showPhoto(selectedImagePath)
         }
-        selectedImagePath = savedPath
-        showPhoto(selectedImagePath)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -180,17 +184,25 @@ class AddEditMenuActivity : AppCompatActivity() {
         }
     }
 
-    private fun showPhoto(path: String) {
-        val bitmap = ImageUtils.loadBitmap(path, 900)
-        if (bitmap != null) {
-            ivPhoto.setImageBitmap(bitmap)
-            ivPhoto.visibility = View.VISIBLE
-            layoutPlaceholder.visibility = View.GONE
-        } else {
-            ivPhoto.setImageDrawable(null)
-            ivPhoto.visibility = View.GONE
-            layoutPlaceholder.visibility = View.VISIBLE
-            tvPhotoEmoji.text = etEmoji.text?.toString()?.ifBlank { "🍱" } ?: "🍱"
+        private fun showPhoto(path: String) {
+        ivPhoto.tag = path
+        val appCtx = applicationContext
+        lifecycleScope.launch {
+            val bitmap = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                // drawable resource name (seed menus) or real file path
+                ImageUtils.loadDrawableBitmap(appCtx, path, 900) ?: ImageUtils.loadBitmap(path, 900)
+            }
+            if (ivPhoto.tag != path) return@launch
+            if (bitmap != null) {
+                ivPhoto.setImageBitmap(bitmap)
+                ivPhoto.visibility = View.VISIBLE
+                layoutPlaceholder.visibility = View.GONE
+            } else {
+                ivPhoto.setImageDrawable(null)
+                ivPhoto.visibility = View.GONE
+                layoutPlaceholder.visibility = View.VISIBLE
+                tvPhotoEmoji.text = etEmoji.text?.toString()?.ifBlank { "🍽️" } ?: "🍽️"
+            }
         }
     }
 

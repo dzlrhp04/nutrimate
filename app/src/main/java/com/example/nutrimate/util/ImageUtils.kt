@@ -66,8 +66,11 @@ object ImageUtils {
             sample *= 2
         }
 
-        val options = BitmapFactory.Options().apply { inSampleSize = sample }
-        return BitmapFactory.decodeFile(path, options)
+        val options = BitmapFactory.Options().apply {
+            inSampleSize = sample
+            inPreferredConfig = Bitmap.Config.RGB_565
+        }
+        return runCatching { BitmapFactory.decodeFile(path, options) }.getOrNull()
     }
 
     /** Load a drawable resource as a Bitmap by its name (e.g. "food_nasi_ayam"). */
@@ -82,8 +85,11 @@ object ImageUtils {
         while (bounds.outWidth / sample > maxSize || bounds.outHeight / sample > maxSize) {
             sample *= 2
         }
-        val options = BitmapFactory.Options().apply { inSampleSize = sample }
-        return BitmapFactory.decodeResource(context.resources, resId, options)
+        val options = BitmapFactory.Options().apply {
+            inSampleSize = sample
+            inPreferredConfig = Bitmap.Config.RGB_565
+        }
+        return runCatching { BitmapFactory.decodeResource(context.resources, resId, options) }.getOrNull()
     }
 
     private fun cacheKey(path: String, maxSize: Int): String = "$path@$maxSize"
@@ -93,7 +99,7 @@ object ImageUtils {
 
     fun bindFoodImage(imageView: ImageView, emojiView: TextView, food: FoodEntity) {
         val path = food.imagePath
-        val key = cacheKey("food:$path", 900)
+        val key = cacheKey("food:$path", 720)
         imageView.tag = key
 
         // Fast path: cached
@@ -115,7 +121,9 @@ object ImageUtils {
 
         val appContext = imageView.context.applicationContext
         ioScope.launch {
-            val bitmap = loadBitmap(path, 900) ?: loadDrawableBitmap(appContext, path, 900)
+            val bitmap = runCatching {
+                loadBitmap(path, 720) ?: loadDrawableBitmap(appContext, path, 720)
+            }.getOrNull()
             if (bitmap != null) putCached(key, bitmap)
             withContext(Dispatchers.Main) {
                 if (imageView.tag != key) return@withContext

@@ -44,13 +44,17 @@ class EditProfileActivity : AppCompatActivity() {
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri == null) return@registerForActivityResult
-        val savedPath = ImageUtils.copyToInternalStorage(this, uri)
-        if (savedPath == null) {
-            Toast.makeText(this, "Foto gagal disimpan, coba foto lain", Toast.LENGTH_SHORT).show()
-            return@registerForActivityResult
+        lifecycleScope.launch {
+            val savedPath = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                ImageUtils.copyToInternalStorage(this@EditProfileActivity, uri)
+            }
+            if (savedPath == null) {
+                Toast.makeText(this@EditProfileActivity, "Foto gagal disimpan, coba foto lain", Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            selectedPhotoPath = savedPath
+            ImageUtils.bindAvatar(ivAvatar, tvInitial, currentUser?.copy(photoPath = selectedPhotoPath))
         }
-        selectedPhotoPath = savedPath
-        ImageUtils.bindAvatar(ivAvatar, tvInitial, currentUser?.copy(photoPath = selectedPhotoPath))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
