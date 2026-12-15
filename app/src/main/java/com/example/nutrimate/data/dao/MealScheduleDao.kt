@@ -27,6 +27,9 @@ interface MealScheduleDao {
     @Query("SELECT * FROM meal_schedules WHERE userId = :userId AND isEnabled = 1 ORDER BY time")
     suspend fun getEnabledByUser(userId: Long): List<MealScheduleEntity>
 
+    @Query("SELECT * FROM meal_schedules WHERE isEnabled = 1 ORDER BY time")
+    suspend fun getAllEnabled(): List<MealScheduleEntity>
+
     @Query("UPDATE meal_schedules SET isEnabled = :enabled WHERE id = :id")
     suspend fun setEnabled(id: Long, enabled: Boolean)
 }

@@ -7,6 +7,7 @@ import android.os.StrictMode
 import android.util.Log
 import com.example.nutrimate.data.NutriMateDatabase
 import com.example.nutrimate.data.NutriMateRepository
+import com.example.nutrimate.notifications.NotificationHelper
 import java.io.File
 import java.io.PrintWriter
 import java.io.StringWriter
@@ -34,11 +35,12 @@ class NutriMateApp : Application() {
         super.onCreate()
         installCrashHandler()
         enableStrictModeForDebug()
+        // Siapkan channel notifikasi lebih awal (aman dipanggil berulang)
+        NotificationHelper.ensureChannel(this)
     }
 
     private fun enableStrictModeForDebug() {
         // Aktifkan deteksi pelanggaran main-thread (disk read/write) saat debug.
-        // Ini membantu menemukan penyebab "System UI isn't responding" (jank/ANR).
         try {
             val isDebuggable = (applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
             if (isDebuggable) {

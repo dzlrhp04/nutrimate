@@ -1,4 +1,4 @@
-package com.example.nutrimate.fragments
+﻿package com.example.nutrimate.fragments
 
 import android.content.Intent
 import android.os.Bundle
@@ -15,6 +15,7 @@ import com.example.nutrimate.activities.ScheduleEditActivity
 import com.example.nutrimate.adapters.ScheduleAdapter
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.MealScheduleEntity
+import com.example.nutrimate.notifications.MealReminderScheduler
 import com.example.nutrimate.util.DateUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
@@ -61,6 +62,14 @@ class MealScheduleFragment : Fragment(R.layout.fragment_schedule) {
             val schedules = app.repository.schedules.getByUser(userId)
             adapter.submit(schedules)
 
+            // Pastikan alarm pengingat aktif untuk jadwal yang enabled (sinkronisasi).
+            schedules.forEach { s ->
+                MealReminderScheduler.schedule(
+                    requireContext().applicationContext,
+                    s.id, s.mealType, s.time, s.targetCalories, s.isEnabled
+                )
+            }
+
             val root = view ?: return@launch
             val enabled = schedules.filter { it.isEnabled }
             root.findViewById<TextView>(R.id.tvScheduleSummary).text =
@@ -87,6 +96,10 @@ class MealScheduleFragment : Fragment(R.layout.fragment_schedule) {
     private fun toggleSchedule(schedule: MealScheduleEntity, enabled: Boolean) {
         viewLifecycleOwner.lifecycleScope.launch {
             app.repository.schedules.setEnabled(schedule.id, enabled)
+            MealReminderScheduler.schedule(
+                requireContext().applicationContext,
+                schedule.id, schedule.mealType, schedule.time, schedule.targetCalories, enabled
+            )
             loadSchedules()
         }
     }
@@ -105,6 +118,7 @@ class MealScheduleFragment : Fragment(R.layout.fragment_schedule) {
             .setNegativeButton("Batal", null)
             .setPositiveButton("Hapus") { _, _ ->
                 viewLifecycleOwner.lifecycleScope.launch {
+                    MealReminderScheduler.cancel(requireContext().applicationContext, schedule.id)
                     app.repository.schedules.deleteById(schedule.id)
                     loadSchedules()
                 }

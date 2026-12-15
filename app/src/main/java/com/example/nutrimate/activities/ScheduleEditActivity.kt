@@ -1,6 +1,9 @@
-package com.example.nutrimate.activities
+﻿package com.example.nutrimate.activities
 
+import android.Manifest
 import android.app.TimePickerDialog
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -8,11 +11,15 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.nutrimate.NutriMateApp
 import com.example.nutrimate.R
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.MealScheduleEntity
+import com.example.nutrimate.notifications.MealReminderScheduler
+import com.example.nutrimate.notifications.NotificationHelper
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -52,6 +59,8 @@ class ScheduleEditActivity : AppCompatActivity() {
             finish()
             return
         }
+
+        NotificationHelper.ensureChannel(this)
 
         tvTitle = findViewById(R.id.tvScheduleFormTitle)
         etMealType = findViewById(R.id.etScheduleMealType)
@@ -155,23 +164,28 @@ class ScheduleEditActivity : AppCompatActivity() {
             return
         }
 
+        // Minta izin notifikasi saat user mengaktifkan pengingat (Android 13+).
+        if (switchEnabled.isChecked) {
+            requestNotifPermissionIfNeeded()
+        }
+
         btnSave.isEnabled = false
         btnSave.text = "Menyimpan..."
 
         lifecycleScope.launch {
             try {
                 val current = existing
-                if (current != null) {
-                    app.repository.schedules.update(
-                        current.copy(
-                            mealType = mealType,
-                            time = time,
-                            targetCalories = target,
-                            isEnabled = switchEnabled.isChecked
-                        )
+                val saved: MealScheduleEntity = if (current != null) {
+                    val updated = current.copy(
+                        mealType = mealType,
+                        time = time,
+                        targetCalories = target,
+                        isEnabled = switchEnabled.isChecked
                     )
+                    app.repository.schedules.update(updated)
+                    updated
                 } else {
-                    app.repository.schedules.insert(
+                    val id = app.repository.schedules.insert(
                         MealScheduleEntity(
                             userId = userId,
                             mealType = mealType,
@@ -180,10 +194,29 @@ class ScheduleEditActivity : AppCompatActivity() {
                             isEnabled = switchEnabled.isChecked
                         )
                     )
+                    MealScheduleEntity(
+                        id = id,
+                        userId = userId,
+                        mealType = mealType,
+                        time = time,
+                        targetCalories = target,
+                        isEnabled = switchEnabled.isChecked
+                    )
                 }
+
+                // Jadwalkan / batalkan alarm pengingat
+                MealReminderScheduler.schedule(
+                    context = this@ScheduleEditActivity,
+                    scheduleId = saved.id,
+                    mealType = saved.mealType,
+                    time = saved.time,
+                    targetCalories = saved.targetCalories,
+                    enabled = saved.isEnabled
+                )
+
                 Toast.makeText(
                     this@ScheduleEditActivity,
-                    "Jadwal makan tersimpan ⏰",
+                    if (saved.isEnabled) "Jadwal & pengingat disimpan" else "Jadwal disimpan (pengingat nonaktif)",
                     Toast.LENGTH_SHORT
                 ).show()
                 finish()
@@ -199,6 +232,21 @@ class ScheduleEditActivity : AppCompatActivity() {
         }
     }
 
+    private fun requestNotifPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this, Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    REQ_POST_NOTIF
+                )
+            }
+        }
+    }
+
     private fun confirmDelete() {
         val current = existing ?: return
         MaterialAlertDialogBuilder(this)
@@ -207,6 +255,7 @@ class ScheduleEditActivity : AppCompatActivity() {
             .setNegativeButton("Batal", null)
             .setPositiveButton("Hapus") { _, _ ->
                 lifecycleScope.launch {
+                    MealReminderScheduler.cancel(this@ScheduleEditActivity, current.id)
                     app.repository.schedules.deleteById(current.id)
                     Toast.makeText(
                         this@ScheduleEditActivity,
@@ -221,7 +270,7 @@ class ScheduleEditActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_SCHEDULE_ID = "extra_schedule_id"
-
+        private const val REQ_POST_NOTIF = 2001
         private val MEAL_TYPES = listOf("Sarapan", "Makan Siang", "Makan Malam", "Camilan")
     }
 }

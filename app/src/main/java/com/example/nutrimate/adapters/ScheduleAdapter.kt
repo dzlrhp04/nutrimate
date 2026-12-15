@@ -49,9 +49,9 @@ class ScheduleAdapter(
 
         fun bind(item: MealScheduleEntity) {
             emoji.text = when (item.mealType) {
-                "Sarapan" -> "🍳"
-                "Makan Siang" -> "🍱"
-                "Makan Malam" -> "🍲"
+                "Sarapan" -> "🌅"
+                "Makan Siang" -> "☀️"
+                "Makan Malam" -> "🌙"
                 else -> "🍎"
             }
             type.text = item.mealType
