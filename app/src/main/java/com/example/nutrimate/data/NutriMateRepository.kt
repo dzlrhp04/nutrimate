@@ -6,27 +6,53 @@ import com.example.nutrimate.data.entity.MealScheduleEntity
 import com.example.nutrimate.data.entity.UserEntity
 import com.example.nutrimate.data.entity.WaterConsumptionEntity
 import com.example.nutrimate.util.DateUtils
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreSettings
+import com.google.firebase.firestore.PersistentCacheSettings
+import kotlinx.coroutines.tasks.await
+import java.util.concurrent.atomic.AtomicLong
 
 /**
- * Repository menjadi jembatan antara UI dan Room.
- * Semua operasi database lewat repository supaya mudah dibaca.
+ * Repository utama NutriMate menggunakan Firebase Cloud Firestore.
+ * Seluruh operasi CRUD (Create, Read, Update, Delete) terhubung langsung ke Cloud Firestore:
+ * - users
+ * - foods
+ * - food_consumptions
+ * - water_consumptions
+ * - meal_schedules
  */
-class NutriMateRepository(private val db: NutriMateDatabase) {
+class NutriMateRepository(
+    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+) {
+    init {
+        runCatching {
+            val settings = FirebaseFirestoreSettings.Builder()
+                .setLocalCacheSettings(PersistentCacheSettings.newBuilder().build())
+                .build()
+            firestore.firestoreSettings = settings
+        }
+    }
 
-    val users = db.userDao()
-    val foods = db.foodDao()
-    val consumptions = db.foodConsumptionDao()
-    val waters = db.waterConsumptionDao()
-    val schedules = db.mealScheduleDao()
+    private val idCounter = AtomicLong(System.currentTimeMillis())
+
+    fun nextId(): Long = idCounter.updateAndGet { prev ->
+        val now = System.currentTimeMillis()
+        if (now > prev) now else prev + 1L
+    }
+
+    val users = UserFirestoreRepository(firestore, ::nextId)
+    val foods = FoodFirestoreRepository(firestore, ::nextId)
+    val consumptions = FoodConsumptionFirestoreRepository(firestore, ::nextId)
+    val waters = WaterConsumptionFirestoreRepository(firestore, ::nextId)
+    val schedules = MealScheduleFirestoreRepository(firestore, ::nextId)
 
     /**
-     * Mengisi data awal (akun demo, menu, jadwal) saat aplikasi pertama kali dibuka.
-     * Data hanya dibuat jika tabel user masih kosong.
+     * Mengisi data awal (akun demo, menu, jadwal) ke Cloud Firestore
+     * saat koleksi "users" masih kosong.
      */
     suspend fun seedIfNeeded() {
         if (users.count() > 0) return
 
-        // Tiga akun penjual demo, masing-masing hanya melihat menunya sendiri.
         val sellerSariId = users.insert(
             UserEntity(
                 fullName = "Sari Wulandari",
@@ -193,13 +219,13 @@ class NutriMateRepository(private val db: NutriMateDatabase) {
             )
         )
 
-        demoFoods.forEach { foods.insert(it) }
+        val insertedFoodIds = demoFoods.map { foods.insert(it) }
 
         val today = DateUtils.todayIso()
         consumptions.insert(
             FoodConsumptionEntity(
                 userId = studentId,
-                foodId = 1,
+                foodId = insertedFoodIds.getOrNull(0),
                 foodName = "Nasi Ayam Panggang + Sayur",
                 mealType = "Makan Siang",
                 portion = "1 Porsi",
@@ -215,7 +241,7 @@ class NutriMateRepository(private val db: NutriMateDatabase) {
         consumptions.insert(
             FoodConsumptionEntity(
                 userId = studentId,
-                foodId = 4,
+                foodId = insertedFoodIds.getOrNull(3),
                 foodName = "Soto Ayam Bening Tanpa Santan",
                 mealType = "Sarapan",
                 portion = "1 Mangkuk",
@@ -274,5 +300,357 @@ class NutriMateRepository(private val db: NutriMateDatabase) {
         "Makan Siang" -> "☀️"
         "Makan Malam" -> "🌙"
         else -> "🍎"
+    }
+
+    // ==================== CRUD USERS (Firestore: "users") ====================
+    class UserFirestoreRepository(
+        private val db: FirebaseFirestore,
+        private val generateId: () -> Long
+    ) {
+        private val col = db.collection("users")
+
+        suspend fun insert(user: UserEntity): Long {
+            val assignedId = if (user.id > 0L) user.id else generateId()
+            val entity = user.copy(
+                id = assignedId,
+                email = user.email.trim().lowercase(),
+                username = user.username.trim().lowercase()
+            )
+            col.document(assignedId.toString()).set(entity).await()
+            return assignedId
+        }
+
+        suspend fun update(user: UserEntity) {
+            if (user.id <= 0L) return
+            val normalized = user.copy(
+                email = user.email.trim().lowercase(),
+                username = user.username.trim().lowercase()
+            )
+            col.document(user.id.toString()).set(normalized).await()
+        }
+
+        suspend fun getById(id: Long): UserEntity? {
+            if (id <= 0L) return null
+            return col.document(id.toString()).get().await()
+                .toObject(UserEntity::class.java)
+        }
+
+        suspend fun findByUid(uid: String): UserEntity? {
+            if (uid.isBlank()) return null
+            return col.whereEqualTo("firebaseUid", uid)
+                .limit(1)
+                .get()
+                .await()
+                .documents
+                .firstOrNull()
+                ?.toObject(UserEntity::class.java)
+        }
+
+        suspend fun findByEmail(email: String): UserEntity? {
+            val normalized = email.trim().lowercase()
+            if (normalized.isBlank()) return null
+            return col.whereEqualTo("email", normalized)
+                .limit(1)
+                .get()
+                .await()
+                .documents
+                .firstOrNull()
+                ?.toObject(UserEntity::class.java)
+        }
+
+        suspend fun findByUsername(username: String): UserEntity? {
+            val normalized = username.trim().lowercase()
+            if (normalized.isBlank()) return null
+            return col.whereEqualTo("username", normalized)
+                .limit(1)
+                .get()
+                .await()
+                .documents
+                .firstOrNull()
+                ?.toObject(UserEntity::class.java)
+        }
+
+        suspend fun findExisting(email: String, username: String): UserEntity? {
+            return findByEmail(email) ?: findByUsername(username)
+        }
+
+        suspend fun updateTargets(userId: Long, calorie: Int, water: Int) {
+            if (userId <= 0L) return
+            col.document(userId.toString())
+                .update(mapOf("calorieTarget" to calorie, "waterTarget" to water))
+                .await()
+        }
+
+        suspend fun count(): Int {
+            return col.limit(5).get().await().size()
+        }
+    }
+
+    // ==================== CRUD FOODS (Firestore: "foods") ====================
+    class FoodFirestoreRepository(
+        private val db: FirebaseFirestore,
+        private val generateId: () -> Long
+    ) {
+        private val col = db.collection("foods")
+
+        suspend fun insert(food: FoodEntity): Long {
+            val assignedId = if (food.id > 0L) food.id else generateId()
+            val entity = food.copy(id = assignedId)
+            col.document(assignedId.toString()).set(entity).await()
+            return assignedId
+        }
+
+        suspend fun update(food: FoodEntity) {
+            if (food.id <= 0L) return
+            col.document(food.id.toString()).set(food).await()
+        }
+
+        suspend fun delete(food: FoodEntity) {
+            if (food.id <= 0L) return
+            col.document(food.id.toString()).delete().await()
+        }
+
+        suspend fun deleteOwned(foodId: Long, sellerId: Long) {
+            val current = getById(foodId) ?: return
+            if (current.sellerId == sellerId) {
+                col.document(foodId.toString()).delete().await()
+            }
+        }
+
+        suspend fun getById(id: Long): FoodEntity? {
+            if (id <= 0L) return null
+            return col.document(id.toString()).get().await()
+                .toObject(FoodEntity::class.java)
+        }
+
+        suspend fun getAvailable(): List<FoodEntity> {
+            return col.whereEqualTo("isAvailable", true)
+                .get()
+                .await()
+                .toObjects(FoodEntity::class.java)
+                .sortedByDescending { it.createdAt }
+        }
+
+        suspend fun getAll(): List<FoodEntity> {
+            return col.get()
+                .await()
+                .toObjects(FoodEntity::class.java)
+                .sortedByDescending { it.createdAt }
+        }
+
+        suspend fun getBySeller(sellerId: Long): List<FoodEntity> {
+            return col.whereEqualTo("sellerId", sellerId)
+                .get()
+                .await()
+                .toObjects(FoodEntity::class.java)
+                .sortedByDescending { it.createdAt }
+        }
+
+        suspend fun getRecommendations(limit: Int): List<FoodEntity> {
+            return col.whereEqualTo("isAvailable", true)
+                .get()
+                .await()
+                .toObjects(FoodEntity::class.java)
+                .sortedBy { it.calories }
+                .take(limit)
+        }
+
+        suspend fun setAvailability(foodId: Long, sellerId: Long, available: Boolean) {
+            val current = getById(foodId) ?: return
+            if (current.sellerId == sellerId) {
+                col.document(foodId.toString())
+                    .update("isAvailable", available)
+                    .await()
+            }
+        }
+
+        suspend fun countBySeller(sellerId: Long): Int {
+            return getBySeller(sellerId).size
+        }
+    }
+
+    // ==================== CRUD FOOD CONSUMPTIONS (Firestore: "food_consumptions") ====================
+    class FoodConsumptionFirestoreRepository(
+        private val db: FirebaseFirestore,
+        private val generateId: () -> Long
+    ) {
+        private val col = db.collection("food_consumptions")
+
+        suspend fun insert(item: FoodConsumptionEntity): Long {
+            val assignedId = if (item.id > 0L) item.id else generateId()
+            val entity = item.copy(id = assignedId)
+            col.document(assignedId.toString()).set(entity).await()
+            return assignedId
+        }
+
+        suspend fun update(item: FoodConsumptionEntity) {
+            if (item.id <= 0L) return
+            col.document(item.id.toString()).set(item).await()
+        }
+
+        suspend fun deleteById(id: Long) {
+            if (id <= 0L) return
+            col.document(id.toString()).delete().await()
+        }
+
+        suspend fun getById(id: Long): FoodConsumptionEntity? {
+            if (id <= 0L) return null
+            return col.document(id.toString()).get().await()
+                .toObject(FoodConsumptionEntity::class.java)
+        }
+
+        suspend fun getByDate(userId: Long, date: String): List<FoodConsumptionEntity> {
+            return col.whereEqualTo("userId", userId)
+                .get()
+                .await()
+                .toObjects(FoodConsumptionEntity::class.java)
+                .filter { it.date == date }
+                .sortedWith(
+                    compareByDescending<FoodConsumptionEntity> { it.time }
+                        .thenByDescending { it.id }
+                )
+        }
+
+        suspend fun getBetween(
+            userId: Long,
+            startDate: String,
+            endDate: String
+        ): List<FoodConsumptionEntity> {
+            return col.whereEqualTo("userId", userId)
+                .get()
+                .await()
+                .toObjects(FoodConsumptionEntity::class.java)
+                .filter { it.date in startDate..endDate }
+                .sortedWith(
+                    compareBy<FoodConsumptionEntity> { it.date }
+                        .thenBy { it.time }
+                )
+        }
+
+        suspend fun countFoodOnDate(userId: Long, foodId: Long, date: String): Int {
+            return getByDate(userId, date).count { it.foodId == foodId }
+        }
+    }
+
+    // ==================== CRUD WATER CONSUMPTIONS (Firestore: "water_consumptions") ====================
+    class WaterConsumptionFirestoreRepository(
+        private val db: FirebaseFirestore,
+        private val generateId: () -> Long
+    ) {
+        private val col = db.collection("water_consumptions")
+
+        suspend fun insert(item: WaterConsumptionEntity): Long {
+            val assignedId = if (item.id > 0L) item.id else generateId()
+            val entity = item.copy(id = assignedId)
+            col.document(assignedId.toString()).set(entity).await()
+            return assignedId
+        }
+
+        suspend fun update(item: WaterConsumptionEntity) {
+            if (item.id <= 0L) return
+            col.document(item.id.toString()).set(item).await()
+        }
+
+        suspend fun deleteById(id: Long) {
+            if (id <= 0L) return
+            col.document(id.toString()).delete().await()
+        }
+
+        suspend fun getById(id: Long): WaterConsumptionEntity? {
+            if (id <= 0L) return null
+            return col.document(id.toString()).get().await()
+                .toObject(WaterConsumptionEntity::class.java)
+        }
+
+        suspend fun getByDate(userId: Long, date: String): List<WaterConsumptionEntity> {
+            return col.whereEqualTo("userId", userId)
+                .get()
+                .await()
+                .toObjects(WaterConsumptionEntity::class.java)
+                .filter { it.date == date }
+                .sortedWith(
+                    compareByDescending<WaterConsumptionEntity> { it.time }
+                        .thenByDescending { it.id }
+                )
+        }
+
+        suspend fun getBetween(
+            userId: Long,
+            startDate: String,
+            endDate: String
+        ): List<WaterConsumptionEntity> {
+            return col.whereEqualTo("userId", userId)
+                .get()
+                .await()
+                .toObjects(WaterConsumptionEntity::class.java)
+                .filter { it.date in startDate..endDate }
+                .sortedWith(
+                    compareBy<WaterConsumptionEntity> { it.date }
+                        .thenBy { it.time }
+                )
+        }
+    }
+
+    // ==================== CRUD MEAL SCHEDULES (Firestore: "meal_schedules") ====================
+    class MealScheduleFirestoreRepository(
+        private val db: FirebaseFirestore,
+        private val generateId: () -> Long
+    ) {
+        private val col = db.collection("meal_schedules")
+
+        suspend fun insert(schedule: MealScheduleEntity): Long {
+            val assignedId = if (schedule.id > 0L) schedule.id else generateId()
+            val entity = schedule.copy(id = assignedId)
+            col.document(assignedId.toString()).set(entity).await()
+            return assignedId
+        }
+
+        suspend fun update(schedule: MealScheduleEntity) {
+            if (schedule.id <= 0L) return
+            col.document(schedule.id.toString()).set(schedule).await()
+        }
+
+        suspend fun deleteById(id: Long) {
+            if (id <= 0L) return
+            col.document(id.toString()).delete().await()
+        }
+
+        suspend fun getById(id: Long): MealScheduleEntity? {
+            if (id <= 0L) return null
+            return col.document(id.toString()).get().await()
+                .toObject(MealScheduleEntity::class.java)
+        }
+
+        suspend fun getByUser(userId: Long): List<MealScheduleEntity> {
+            return col.whereEqualTo("userId", userId)
+                .get()
+                .await()
+                .toObjects(MealScheduleEntity::class.java)
+                .sortedBy { it.time }
+        }
+
+        suspend fun getEnabledByUser(userId: Long): List<MealScheduleEntity> {
+            return col.whereEqualTo("userId", userId)
+                .get()
+                .await()
+                .toObjects(MealScheduleEntity::class.java)
+                .filter { it.isEnabled }
+                .sortedBy { it.time }
+        }
+
+        suspend fun getAllEnabled(): List<MealScheduleEntity> {
+            return col.whereEqualTo("isEnabled", true)
+                .get()
+                .await()
+                .toObjects(MealScheduleEntity::class.java)
+                .sortedBy { it.time }
+        }
+
+        suspend fun setEnabled(id: Long, enabled: Boolean) {
+            if (id <= 0L) return
+            col.document(id.toString())
+                .update("isEnabled", enabled)
+                .await()
+        }
     }
 }

@@ -1,23 +1,17 @@
 package com.example.nutrimate.data.entity
 
-import androidx.room.Entity
-import androidx.room.Index
-import androidx.room.PrimaryKey
+import com.google.firebase.firestore.PropertyName
 
 /**
- * Menu makanan yang ditambahkan oleh penjual.
+ * Model menu makanan yang ditambahkan oleh penjual di Cloud Firestore (koleksi "foods").
  * sellerId menunjuk ke UserEntity dengan role seller.
  */
-@Entity(
-    tableName = "foods",
-    indices = [Index(value = ["sellerId"])]
-)
 data class FoodEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val sellerId: Long,
-    val storeName: String,
-    val name: String,
-    val price: Int,
+    val id: Long = 0L,
+    val sellerId: Long = 0L,
+    val storeName: String = "",
+    val name: String = "",
+    val price: Int = 0,
     val description: String = "",
     val portion: String = "1 Porsi",
     val imagePath: String = "",
@@ -27,6 +21,8 @@ data class FoodEntity(
     val carbs: Int = 0,
     val fat: Int = 0,
     val composition: String = "",
-    val isAvailable: Boolean = true,
+    @get:PropertyName("isAvailable")
+    @set:PropertyName("isAvailable")
+    var isAvailable: Boolean = true,
     val createdAt: Long = System.currentTimeMillis()
 )

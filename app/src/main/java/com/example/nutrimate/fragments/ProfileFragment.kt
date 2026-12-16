@@ -18,6 +18,7 @@ import com.example.nutrimate.data.entity.UserEntity
 import com.example.nutrimate.util.DateUtils
 import com.example.nutrimate.util.ImageUtils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 /**
@@ -83,21 +84,21 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             root.findViewById<TextView>(R.id.tvProfileCalorieTarget).text =
                 DateUtils.thousand(user.calorieTarget)
             root.findViewById<TextView>(R.id.tvProfileCalorieLabel).text =
-                "Target Kalori (kkal)"
+                "Target_Kalori_(kkal)"
             root.findViewById<TextView>(R.id.tvProfileWaterTarget).text =
                 DateUtils.thousand(user.waterTarget)
             root.findViewById<TextView>(R.id.tvProfileWaterLabel).text =
-                "Target Air (ml)"
+                "Target_Air_(ml)"
 
             val thirdValue = root.findViewById<TextView>(R.id.tvProfileThirdValue)
             val thirdLabel = root.findViewById<TextView>(R.id.tvProfileThirdLabel)
             if (isSeller) {
                 thirdValue.text = app.repository.foods.countBySeller(userId).toString()
-                thirdLabel.text = "Menu Aktif"
+                thirdLabel.text = "Menu_Aktif"
             } else {
                 val schedules = app.repository.schedules.getEnabledByUser(userId)
                 thirdValue.text = schedules.size.toString()
-                thirdLabel.text = "Jadwal Aktif"
+                thirdLabel.text = "Jadwal_Aktif"
             }
         }
     }
@@ -106,10 +107,10 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Tips Sehat NutriMate")
             .setMessage(
-                "🥗 Catat makanan setelah benar-benar makan agar kalori akurat.\n\n" +
-                    "💧 Minum air sedikit-sedikit, minimal 8 gelas sehari.\n\n" +
-                    "⏰ Atur jadwal makan supaya pola makan lebih teratur.\n\n" +
-                    "🎯 Sesuaikan target kalori & air di menu Edit Profil.\n\n" +
+                "🥗 Catat makanan setelah benar-benar makan agar kalori akurat." +
+                    "💧 Minum air sedikit-sedikit, minimal 8 gelas sehari." +
+                    "⏰ Atur jadwal makan supaya pola makan lebih teratur." +
+                    "🎯 Sesuaikan target kalori & air di menu Edit Profil." +
                     "🏪 Penjual: menu yang aktif otomatis muncul di halaman Jelajahi."
             )
             .setPositiveButton("Mengerti", null)
@@ -122,7 +123,8 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             .setMessage(
                 "NutriMate adalah aplikasi pendamping hidup sehat untuk mahasiswa. " +
                     "Catat makanan, pantau air minum, atur jadwal makan, dan temukan menu sehat " +
-                    "di sekitar kampus.\n\nVersi 1.0 · Dibuat dengan Kotlin, Room, dan Material Design."
+                    "di sekitar kampus." +
+                        "Versi 1.0 · Dibuat dengan Kotlin, Firebase (Auth & Cloud Firestore), dan Material Design."
             )
             .setPositiveButton("Tutup", null)
             .show()
@@ -131,9 +133,10 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private fun confirmLogout() {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Keluar Akun?")
-            .setMessage("Apakah kamu yakin ingin keluar? Data akun dan seluruh catatanmu tetap tersimpan.")
+            .setMessage("Apakah kamu yakin ingin keluar? Data akun dan seluruh catatanmu tetap tersimpan di Cloud Firestore.")
             .setNegativeButton("Batal", null)
             .setPositiveButton("Ya, Keluar") { _, _ ->
+                FirebaseAuth.getInstance().signOut()
                 session.clearSession()
                 val intent = Intent(requireContext(), LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

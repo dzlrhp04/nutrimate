@@ -1,4 +1,4 @@
-﻿package com.example.nutrimate.notifications
+package com.example.nutrimate.notifications
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -9,7 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Reschedule pengingat setelah reboot / app update.
+ * Reschedule pengingat setelah reboot / app update menggunakan data Cloud Firestore.
  */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -23,7 +23,7 @@ class BootReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 val app = context.applicationContext as? NutriMateApp ?: return@launch
-                val schedules = app.database.mealScheduleDao().getAllEnabled()
+                val schedules = app.repository.schedules.getAllEnabled()
                 schedules.forEach { s ->
                     MealReminderScheduler.schedule(
                         context.applicationContext,

@@ -8,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.lifecycleScope
-import com.example.nutrimate.activities.AddEditMenuActivity
 import com.example.nutrimate.activities.AddConsumptionActivity
 import com.example.nutrimate.activities.EditProfileActivity
 import com.example.nutrimate.activities.LoginActivity
@@ -26,6 +25,7 @@ import com.example.nutrimate.util.ImageUtils
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 /**
@@ -161,9 +161,10 @@ class MainActivity : AppCompatActivity() {
     private fun showLogoutDialog() {
         MaterialAlertDialogBuilder(this)
             .setTitle("Keluar Akun?")
-            .setMessage("Apakah kamu yakin ingin keluar dari akun NutriMate? Data akun dan catatanmu tetap tersimpan.")
+            .setMessage("Apakah kamu yakin ingin keluar dari akun NutriMate? Data akun dan catatanmu tetap tersimpan di Cloud Firestore.")
             .setNegativeButton("Batal", null)
             .setPositiveButton("Ya, Keluar") { _, _ ->
+                FirebaseAuth.getInstance().signOut()
                 session.clearSession()
                 goToLogin()
             }

@@ -4,8 +4,9 @@ import android.content.Context
 import com.example.nutrimate.data.entity.UserEntity
 
 /**
- * Menyimpan sesi login di SharedPreferences.
- * Logout hanya menghapus sesi, bukan data akun di Room.
+ * Menyimpan sesi login lokal di SharedPreferences.
+ * Logout menghapus sesi lokal dan keluar dari Firebase Authentication,
+ * sementara data akun di Cloud Firestore tetap tersimpan.
  */
 class SessionManager(context: Context) {
 
