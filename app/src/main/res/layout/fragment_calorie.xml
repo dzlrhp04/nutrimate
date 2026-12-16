@@ -261,7 +261,7 @@
                     android:fontFamily="@font/plus_jakarta_sans_semibold"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
-                    android:text="+ Catat Makanan"
+                    android:text="Catat Makanan"
                     android:textAllCaps="false"
                     android:textColor="@color/light_on_primary"
                     app:backgroundTint="@color/light_primary"

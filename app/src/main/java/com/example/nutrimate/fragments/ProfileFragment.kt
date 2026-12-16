@@ -84,21 +84,21 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             root.findViewById<TextView>(R.id.tvProfileCalorieTarget).text =
                 DateUtils.thousand(user.calorieTarget)
             root.findViewById<TextView>(R.id.tvProfileCalorieLabel).text =
-                "Target_Kalori_(kkal)"
+                "Target Kalori (kkal)"
             root.findViewById<TextView>(R.id.tvProfileWaterTarget).text =
                 DateUtils.thousand(user.waterTarget)
             root.findViewById<TextView>(R.id.tvProfileWaterLabel).text =
-                "Target_Air_(ml)"
+                "Target Air (ml)"
 
             val thirdValue = root.findViewById<TextView>(R.id.tvProfileThirdValue)
             val thirdLabel = root.findViewById<TextView>(R.id.tvProfileThirdLabel)
             if (isSeller) {
                 thirdValue.text = app.repository.foods.countBySeller(userId).toString()
-                thirdLabel.text = "Menu_Aktif"
+                thirdLabel.text = "Menu Aktif"
             } else {
                 val schedules = app.repository.schedules.getEnabledByUser(userId)
                 thirdValue.text = schedules.size.toString()
-                thirdLabel.text = "Jadwal_Aktif"
+                thirdLabel.text = "Jadwal Aktif"
             }
         }
     }
