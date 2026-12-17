@@ -25,100 +25,91 @@
         android:scrollbars="none">
 
         <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingTop="24dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="24dp">
-
-        <!-- ============ HEADER: brand mark, greeting ============ -->
-        <LinearLayout
-            android:id="@+id/headerSection"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_max="448dp">
+            android:paddingStart="16dp"
+            android:paddingTop="24dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
 
-            <FrameLayout
-                android:id="@+id/logoContainer"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
-                android:background="@drawable/bg_login_logo"
-                android:elevation="1dp">
-
-                <ImageView
-                    android:id="@+id/ivEcoIcon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="@string/login_logo_description"
-                    android:src="@drawable/ic_splash_eco"
-                    app:tint="@color/light_on_primary" />
-            </FrameLayout>
-
-            <TextView
-                android:id="@+id/tvLoginTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/rubik_semibold"
-                android:gravity="center"
-                android:letterSpacing="-0.008"
-                android:lineSpacingMultiplier="1.25"
-                android:text="@string/login_title"
-                android:textColor="@color/light_on_surface"
-                android:textSize="24sp" />
-
-            <TextView
-                android:id="@+id/tvLoginSubtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/plus_jakarta_sans_regular"
-                android:gravity="center"
-                android:lineSpacingMultiplier="1.43"
-                android:text="@string/login_subtitle"
-                android:textColor="@color/light_on_surface_variant"
-                android:textSize="14sp" />
-
-        </LinearLayout>
-
-        <!-- ============ CARD ============ -->
-        <LinearLayout
-            android:id="@+id/loginCard"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_login_card"
-            android:elevation="1dp"
-            android:orientation="vertical"
-            android:padding="24dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/headerSection"
-            app:layout_constraintVertical_bias="0.35"
-            app:layout_constraintWidth_max="448dp">
-
-            <!-- ====== FORM LOGIN ====== -->
             <LinearLayout
-                android:id="@+id/layoutLoginForm"
-                android:layout_width="match_parent"
+                android:id="@+id/headerSection"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="16dp"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="448dp">
+
+                <FrameLayout
+                    android:id="@+id/logoContainer"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:background="@drawable/bg_login_logo"
+                    android:elevation="1dp">
+
+                    <ImageView
+                        android:id="@+id/ivEcoIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/login_logo_description"
+                        android:src="@drawable/ic_splash_eco"
+                        app:tint="@color/light_on_primary" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvLoginTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/rubik_semibold"
+                    android:gravity="center"
+                    android:letterSpacing="-0.008"
+                    android:lineSpacingMultiplier="1.25"
+                    android:text="@string/login_title"
+                    android:textColor="@color/light_on_surface"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/tvLoginSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:gravity="center"
+                    android:lineSpacingMultiplier="1.43"
+                    android:text="Masuk untuk melanjutkan ke NutriMate."
+                    android:textColor="@color/light_on_surface_variant"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/loginCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_login_card"
+                android:elevation="1dp"
+                android:orientation="vertical"
+                android:padding="24dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/headerSection"
+                app:layout_constraintVertical_bias="0.35"
+                app:layout_constraintWidth_max="448dp">
 
                 <TextView
                     android:id="@+id/tvLoginRoleTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:text="Masuk ke NutriMate"
+                    android:text="Masuk sebagai Mahasiswa"
                     android:textColor="@color/light_on_surface"
                     android:textSize="16sp" />
 
@@ -128,11 +119,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Masukkan email/username dan password akun mahasiswamu."
+                    android:text="Masukkan email/username dan kata sandi akun mahasiswamu."
                     android:textColor="@color/light_on_surface_variant"
                     android:textSize="13sp" />
 
-                <!-- Email -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -163,7 +153,6 @@
                     android:textColorHint="@color/light_on_surface_variant"
                     android:textSize="14sp" />
 
-                <!-- Password -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -211,7 +200,6 @@
                         android:src="@drawable/ic_visibility" />
                 </FrameLayout>
 
-                <!-- Submit -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLogin"
                     android:layout_width="match_parent"
@@ -230,44 +218,10 @@
                     app:elevation="1dp"
                     app:rippleColor="#33FFFFFF" />
 
-                <!-- Google Sign-In Button (State 2) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGoogleSignInForm"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:insetBottom="0dp"
-                    android:insetTop="0dp"
-                    android:letterSpacing="0.007"
-                    android:text="Masuk dengan Google"
-                    android:textAllCaps="false"
-                    android:textColor="@color/light_on_surface"
-                    android:textSize="14sp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="24dp"
-                    app:icon="@drawable/ic_google"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp"
-                    app:iconSize="20dp"
-                    app:iconTint="@null"
-                    app:rippleColor="#1A000000"
-                    app:strokeColor="@color/light_outline_variant" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@color/light_outline_variant" />
-
-                
-                <!-- Register (hanya kata Daftar) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:gravity="center"
                     android:orientation="horizontal">
 
@@ -283,22 +237,21 @@
                         android:id="@+id/tvRegisterLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:minWidth="48dp"
-                        android:minHeight="48dp"
-                        android:gravity="center"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:focusable="true"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
+                        android:gravity="center"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
                         android:padding="8dp"
-                        android:text="Daftar"
+                        android:text="Daftar dulu"
                         android:textColor="@color/light_primary"
                         android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     </ScrollView>
 </LinearLayout>

@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -29,7 +28,7 @@ class EditProfileActivity : AppCompatActivity() {
     private val app by lazy { application as NutriMateApp }
     private val session by lazy { SessionManager(this) }
 
-    private lateinit var ivAvatar: ImageView
+    private lateinit var ivAvatar: android.widget.ImageView
     private lateinit var tvInitial: TextView
     private lateinit var etFullName: EditText
     private lateinit var etEmail: EditText

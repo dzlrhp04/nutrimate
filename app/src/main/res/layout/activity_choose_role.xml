@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_surface"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    tools:context=".activities.ChooseRoleActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingTop="40dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:id="@+id/headerSection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="448dp">
+
+            <FrameLayout
+                android:id="@+id/logoContainer"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_login_logo"
+                android:elevation="1dp">
+
+                <ImageView
+                    android:id="@+id/ivEcoIcon"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/login_logo_description"
+                    android:src="@drawable/ic_splash_eco"
+                    app:tint="@color/light_on_primary" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/rubik_semibold"
+                android:gravity="center"
+                android:letterSpacing="-0.008"
+                android:lineSpacingMultiplier="1.25"
+                android:text="Selamat Datang di NutriMate"
+                android:textColor="@color/light_on_surface"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/plus_jakarta_sans_regular"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.43"
+                android:text="Pilih peranmu untuk melanjutkan."
+                android:textColor="@color/light_on_surface_variant"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardRole"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_login_card"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:padding="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerSection"
+            app:layout_constraintVertical_bias="0.2"
+            app:layout_constraintWidth_max="448dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:text="Pilih Cara Masuk"
+                android:textColor="@color/light_on_surface"
+                android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRoleStudent"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center"
+                android:insetBottom="0dp"
+                android:insetTop="0dp"
+                android:text="Masuk sebagai Mahasiswa"
+                android:textAllCaps="false"
+                android:textColor="@color/light_primary"
+                android:textSize="14sp"
+                app:cornerRadius="26dp"
+                app:icon="@drawable/baseline_school_24"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@color/light_primary"
+                app:strokeColor="@color/light_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRoleAdmin"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center"
+                android:insetBottom="0dp"
+                android:insetTop="0dp"
+                android:text="Masuk sebagai Admin"
+                android:textAllCaps="false"
+                android:textColor="@color/light_on_surface"
+                android:textSize="14sp"
+                app:cornerRadius="26dp"
+                app:icon="@drawable/ic_person"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconTint="@color/light_primary"
+                app:strokeColor="@color/light_outline_variant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@color/light_outline_variant" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:fontFamily="@font/plus_jakarta_sans_regular"
+                    android:text="atau"
+                    android:textColor="@color/light_on_surface_variant"
+                    android:textSize="13sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@color/light_outline_variant" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGoogleSignIn"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="18dp"
+                android:fontFamily="@font/plus_jakarta_sans_semibold"
+                android:gravity="center"
+                android:insetBottom="0dp"
+                android:insetTop="0dp"
+                android:letterSpacing="0.007"
+                android:text="Masuk dengan Google"
+                android:textAllCaps="false"
+                android:textColor="@color/light_on_surface"
+                android:textSize="14sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_google"
+                app:iconGravity="textStart"
+                app:iconPadding="10dp"
+                app:iconSize="20dp"
+                app:iconTint="@null"
+                app:rippleColor="#1A000000"
+                app:strokeColor="@color/light_outline_variant" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

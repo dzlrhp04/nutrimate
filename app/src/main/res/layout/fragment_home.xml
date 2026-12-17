@@ -417,8 +417,8 @@
                         android:background="@drawable/bg_tile_lime"
                         android:contentDescription="Cari menu sehat"
                         android:padding="8dp"
-                        android:src="@drawable/ic_nutrition"
-                        app:tint="@color/on_lime_glow" />
+                        android:src="@drawable/baseline_restaurant_menu_24"
+                        app:tint="@color/light_on_tertiary_container" />
 
                     <TextView
                         android:layout_width="match_parent"

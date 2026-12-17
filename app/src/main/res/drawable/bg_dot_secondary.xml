@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <!-- #15803D at 60% opacity, matching opacity-60 in the HTML design -->
-    <solid android:color="#9915803D" />
+    <!-- Burgundy at 60% opacity, matching the accent dot on the new palette -->
+    <solid android:color="#99660B2A" />
 </shape>

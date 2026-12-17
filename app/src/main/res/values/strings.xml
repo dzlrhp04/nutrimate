@@ -9,10 +9,10 @@
     <string name="login_logo_description">Logo NutriMate</string>
     <string name="login_title">Masuk ke NutriMate</string>
     <string name="login_subtitle">Senja makan enak, badan tetap sehat. Yuk lanjutkan perjalanan gizimu.</string>
-    <string name="login_email_label">Email</string>
-    <string name="login_email_hint">nama@mahasiswa.ac.id</string>
-    <string name="login_password_label">Password</string>
-    <string name="login_password_hint">Masukkan password</string>
+    <string name="login_email_label">Username / Email</string>
+    <string name="login_email_hint">Masukkan username atau email</string>
+    <string name="login_password_label">Kata Sandi</string>
+    <string name="login_password_hint">Masukkan kata sandi</string>
     <string name="login_show_password">Tampilkan password</string>
     <string name="login_hide_password">Sembunyikan password</string>
     <string name="login_button">Masuk</string>

@@ -21,10 +21,19 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik_semibold"
+            android:text="List Menu Sehat"
+            android:textColor="@color/nutrimate_primary"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
             android:text="Rekomendasi menu sehat sesuai target kalorimu"
-            android:textColor="@color/light_on_surface_variant"
-            android:textSize="12sp" />
+            android:textColor="@color/nutrimate_on_surface_variant"
+            android:textSize="13sp" />
 
         <!-- Search -->
         <LinearLayout
@@ -59,16 +68,16 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/bg_circle_dark"
+                android:background="@drawable/bg_circle_primary"
                 android:foreground="?attr/selectableItemBackgroundBorderless">
 
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Urutkan menu"
+                    android:contentDescription="Filter dan urutkan menu"
                     android:src="@drawable/ic_tune"
-                    app:tint="@color/light_inverse_on_surface" />
+                    app:tint="@color/light_on_primary" />
             </FrameLayout>
         </LinearLayout>
 
@@ -80,6 +89,7 @@
             android:scrollbars="none">
 
             <LinearLayout
+                android:id="@+id/llExploreFilters"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
@@ -142,103 +152,23 @@
                     android:text="Menu Seimbang"
                     android:textColor="@color/light_on_surface"
                     android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/chipFruitVeg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_pill_neutral"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:paddingStart="16dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="8dp"
+                    android:text="Buah &amp; Sayur"
+                    android:textColor="@color/light_on_surface"
+                    android:textSize="12sp" />
             </LinearLayout>
         </HorizontalScrollView>
-
-        <!-- Category shortcuts -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:id="@+id/catHealthy"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:background="@drawable/bg_soft_16"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Makanan sehat"
-                    android:src="@drawable/ic_nutrition"
-                    app:tint="@color/light_primary" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:text="Makanan Sehat"
-                    android:textColor="@color/light_on_surface"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/catVeg"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tile_lime"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Buah dan sayur"
-                    android:src="@drawable/ic_apple"
-                    app:tint="@color/on_lime_glow" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:text="Buah &amp; Sayur"
-                    android:textColor="@color/on_lime_glow"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/catBalanced"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tile_tertiary"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="Menu seimbang"
-                    android:src="@drawable/ic_restaurant"
-                    app:tint="@color/light_on_tertiary_container" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:text="Menu Seimbang"
-                    android:textColor="@color/light_on_tertiary_container"
-                    android:textSize="10sp" />
-            </LinearLayout>
-        </LinearLayout>
 
         <TextView
             android:id="@+id/tvExploreCount"
@@ -247,8 +177,8 @@
             android:layout_marginTop="18dp"
             android:fontFamily="@font/plus_jakarta_sans_semibold"
             android:text="Menu tersedia"
-            android:textColor="@color/light_on_surface"
-            android:textSize="14sp" />
+            android:textColor="@color/nutrimate_primary"
+            android:textSize="15sp" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvExploreFoods"

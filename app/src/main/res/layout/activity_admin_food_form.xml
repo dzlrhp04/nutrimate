@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".activities.AdminFoodFormActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        style="@style/Widget.NutriMate.TopAppBar"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="Tambah Menu" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:background="@color/light_surface_container">
+                <ImageView android:id="@+id/ivFoodFormImage" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Foto makanan" android:scaleType="centerCrop" android:visibility="gone" />
+                <LinearLayout android:id="@+id/layoutFoodFormImagePlaceholder" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:contentDescription="Pilih foto" android:src="@drawable/ic_restaurant" app:tint="@color/light_primary" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:fontFamily="@font/plus_jakarta_sans_regular" android:text="Pilih foto makanan" android:textColor="@color/light_on_surface_variant" android:textSize="12sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFoodImage" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="10dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:insetTop="0dp" android:insetBottom="0dp" android:text="Pilih Foto" android:textAllCaps="false" android:textColor="@color/light_primary" android:textSize="13sp" app:cornerRadius="22dp" app:strokeColor="@color/light_primary" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Nama makanan" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+            <EditText android:id="@+id/etFoodName" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="Contoh: Nasi Ayam Panggang" android:inputType="textCapSentences" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Deskripsi makanan" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+            <EditText android:id="@+id/etFoodDescription" android:layout_width="match_parent" android:layout_height="100dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:gravity="top|start" android:hint="Jelaskan menu ini secara singkat" android:inputType="textMultiLine|textCapSentences" android:padding="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Kategori makanan" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/etFoodCategory" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="Pilih kategori" android:inputType="none" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Kalori (kkal)" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+                    <EditText android:id="@+id/etFoodCalories" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="0" android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Protein (gram)" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+                    <EditText android:id="@+id/etFoodProtein" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="0" android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Karbohidrat (gram)" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+                    <EditText android:id="@+id/etFoodCarbs" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="0" android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Lemak (gram)" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+                    <EditText android:id="@+id/etFoodFat" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="0" android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Ukuran / porsi makanan" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+            <EditText android:id="@+id/etFoodPortion" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="Contoh: 1 Porsi (350 gram)" android:inputType="textCapSentences" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Label rekomendasi" android:textColor="@color/light_on_surface" android:textSize="12sp" />
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView android:id="@+id/etFoodLabel" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="6dp" android:background="@drawable/bg_input_field" android:fontFamily="@font/plus_jakarta_sans_regular" android:hint="Pilih label rekomendasi" android:inputType="none" android:paddingStart="14dp" android:paddingEnd="14dp" android:textColor="@color/light_on_surface" android:textColorHint="@color/light_outline" android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveFood" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="20dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:insetTop="0dp" android:insetBottom="0dp" android:text="Simpan Menu" android:textAllCaps="false" android:textColor="@color/light_on_primary" android:textSize="14sp" app:backgroundTint="@color/light_primary" app:cornerRadius="26dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCancelFood" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="10dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:insetTop="0dp" android:insetBottom="0dp" android:text="Batal" android:textAllCaps="false" android:textColor="@color/light_on_surface_variant" android:textSize="13sp" app:cornerRadius="24dp" app:strokeColor="@color/light_outline_variant" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

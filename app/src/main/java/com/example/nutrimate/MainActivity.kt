@@ -10,7 +10,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.lifecycleScope
 import com.example.nutrimate.activities.AddConsumptionActivity
 import com.example.nutrimate.activities.EditProfileActivity
-import com.example.nutrimate.activities.LoginActivity
+import com.example.nutrimate.activities.ChooseRoleActivity
 import com.example.nutrimate.activities.NotificationsActivity
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.UserEntity
@@ -188,7 +188,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun goToLogin() {
-        val intent = Intent(this, LoginActivity::class.java)
+        val intent = Intent(this, ChooseRoleActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
         finish()

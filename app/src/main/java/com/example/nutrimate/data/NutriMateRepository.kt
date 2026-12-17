@@ -328,6 +328,16 @@ class NutriMateRepository(
             return assignedId
         }
 
+        suspend fun update(food: FoodEntity) {
+            if (food.id <= 0L) return
+            col.document(food.id.toString()).set(food).await()
+        }
+
+        suspend fun deleteById(id: Long) {
+            if (id <= 0L) return
+            col.document(id.toString()).delete().await()
+        }
+
         suspend fun getById(id: Long): FoodEntity? {
             if (id <= 0L) return null
             return col.document(id.toString()).get().await()

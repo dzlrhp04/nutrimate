@@ -1,4 +1,4 @@
-package com.example.nutrimate.util
+﻿package com.example.nutrimate.util
 
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
@@ -12,12 +12,15 @@ object TopAppBar {
     fun back(
         activity: AppCompatActivity,
         toolbarId: Int,
-        title: String
+        title: String,
+        onBack: (() -> Unit)? = null
     ): MaterialToolbar {
         return activity.findViewById<MaterialToolbar>(toolbarId).apply {
             this.title = title
             setNavigationIcon(com.example.nutrimate.R.drawable.ic_arrow_back)
-            setNavigationOnClickListener { activity.finish() }
+            setNavigationOnClickListener {
+                if (onBack != null) onBack() else activity.finish()
+            }
         }
     }
 

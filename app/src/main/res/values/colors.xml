@@ -3,67 +3,87 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- NutriMate brand palette (from Stitch splash design) -->
-    <color name="splash_background">#F6FBF2</color>
-    <color name="nutrimate_primary">#00652C</color>
-    <color name="nutrimate_primary_container">#C5FFCA</color>
-    <color name="nutrimate_on_primary_container">#00210A</color>
-    <color name="nutrimate_secondary">#15803D</color>
-    <color name="nutrimate_light_green">#D9F99D</color>
-    <color name="nutrimate_surface_container">#E8F4E5</color>
-    <color name="nutrimate_on_surface_variant">#566156</color>
-    <color name="nutrimate_secondary_text">#6F7A6E</color>
+    <!-- Palet baru NutriMate: off-white hangat, marun, peach, dan teks gelap. -->
+    <color name="nutrimate_offwhite">#FAF6F5</color>
+    <color name="nutrimate_paper">#FFFFFF</color>
+    <color name="nutrimate_burgundy">#660B2A</color>
+    <color name="nutrimate_burgundy_deep">#5E0826</color>
+    <color name="nutrimate_burgundy_soft">#8A2A45</color>
+    <color name="nutrimate_peach">#FBD7BD</color>
+    <color name="nutrimate_peach_soft">#FAD2B6</color>
+    <color name="nutrimate_peach_container">#F4E8E2</color>
+    <color name="nutrimate_peach_container_high">#EAD8D0</color>
+    <color name="nutrimate_ink">#1A1416</color>
+    <color name="nutrimate_ink_muted">#6E5F63</color>
+    <color name="nutrimate_outline">#8A777B</color>
+    <color name="nutrimate_outline_variant">#D9C8C2</color>
+    <color name="nutrimate_terracotta">#A64B32</color>
+    <color name="nutrimate_terracotta_container">#FBE7DC</color>
+    <color name="nutrimate_terracotta_ink">#6E2F1D</color>
 
-    <!-- Shared light palette used by the other Stitch-derived screens -->
-    <color name="light_primary">#00652C</color>
-    <color name="light_on_primary">#FFFFFF</color>
-    <color name="light_primary_container">#C5FFCA</color>
-    <color name="light_on_primary_container">#00210A</color>
-    <color name="light_secondary">#0284C7</color>
-    <color name="light_on_secondary">#FFFFFF</color>
-    <color name="light_secondary_container">#E0F2FE</color>
-    <color name="light_on_secondary_container">#003351</color>
-    <color name="light_tertiary">#9A3500</color>
-    <color name="light_on_tertiary">#FFFFFF</color>
-    <color name="light_tertiary_container">#FFEDE7</color>
-    <color name="light_on_tertiary_container">#7F2B00</color>
-    <color name="light_error">#BA1A1A</color>
-    <color name="light_on_error">#FFFFFF</color>
-    <color name="light_error_container">#FFDAD6</color>
-    <color name="light_on_error_container">#93000A</color>
-    <color name="light_background">#F6FBF2</color>
-    <color name="light_on_background">#181D17</color>
-    <color name="light_surface">#F6FBF2</color>
-    <color name="light_on_surface">#181D17</color>
-    <color name="light_surface_variant">#DAE6D7</color>
-    <color name="light_on_surface_variant">#566156</color>
-    <color name="light_surface_container_lowest">#FFFFFF</color>
-    <color name="light_surface_container_low">#F6FFF2</color>
-    <color name="light_surface_container">#E8F4E5</color>
-    <color name="light_surface_container_high">#DAE6D7</color>
-    <color name="light_outline">#6F7A6E</color>
-    <color name="light_outline_variant">#BECABC</color>
-    <color name="light_inverse_surface">#2C322C</color>
-    <color name="light_inverse_on_surface">#EDF2E9</color>
+    <!-- Token brand lama tetap dipakai layout/Kotlin, kini memetakan palet baru. -->
+    <color name="splash_background">@color/nutrimate_offwhite</color>
+    <color name="nutrimate_primary">@color/nutrimate_burgundy</color>
+    <color name="nutrimate_primary_container">@color/nutrimate_peach</color>
+    <color name="nutrimate_on_primary_container">@color/nutrimate_burgundy_deep</color>
+    <color name="nutrimate_secondary">@color/nutrimate_burgundy_deep</color>
+    <color name="nutrimate_light_green">@color/nutrimate_peach</color>
+    <color name="nutrimate_surface_container">@color/nutrimate_peach_container</color>
+    <color name="nutrimate_on_surface_variant">@color/nutrimate_ink_muted</color>
+    <color name="nutrimate_secondary_text">@color/nutrimate_ink_muted</color>
 
-    <color name="surface_container_lowest">#FFFFFF</color>
-    <color name="surface_container_low">#F6FFF2</color>
-    <color name="surface_container">#E8F4E5</color>
-    <color name="surface_container_high">#DAE6D7</color>
-    <color name="on_surface_variant">#566156</color>
-    <color name="secondary_text">#6F7A6E</color>
-    <color name="lime_glow">#D9F99D</color>
+    <!-- Shared light palette used by the Stitch-derived screens. -->
+    <color name="light_primary">@color/nutrimate_burgundy</color>
+    <color name="light_on_primary">#FFFFFFFF</color>
+    <color name="light_primary_container">@color/nutrimate_peach</color>
+    <color name="light_on_primary_container">@color/nutrimate_burgundy_deep</color>
+    <color name="light_secondary">@color/nutrimate_burgundy_deep</color>
+    <color name="light_on_secondary">#FFFFFFFF</color>
+    <color name="light_secondary_container">@color/nutrimate_peach_soft</color>
+    <color name="light_on_secondary_container">@color/nutrimate_burgundy_deep</color>
+    <color name="light_tertiary">@color/nutrimate_terracotta</color>
+    <color name="light_on_tertiary">#FFFFFFFF</color>
+    <color name="light_tertiary_container">@color/nutrimate_terracotta_container</color>
+    <color name="light_on_tertiary_container">@color/nutrimate_terracotta_ink</color>
+    <color name="light_error">#B3261E</color>
+    <color name="light_on_error">#FFFFFFFF</color>
+    <color name="light_error_container">#FBE4E1</color>
+    <color name="light_on_error_container">#8A1712</color>
+    <color name="light_background">@color/nutrimate_offwhite</color>
+    <color name="light_on_background">@color/nutrimate_ink</color>
+    <color name="light_surface">@color/nutrimate_offwhite</color>
+    <color name="light_on_surface">@color/nutrimate_ink</color>
+    <color name="light_surface_variant">#EFE5E1</color>
+    <color name="light_on_surface_variant">@color/nutrimate_ink_muted</color>
+    <color name="light_surface_container_lowest">@color/nutrimate_paper</color>
+    <color name="light_surface_container_low">#FDFAF8</color>
+    <color name="light_surface_container">@color/nutrimate_peach_container</color>
+    <color name="light_surface_container_high">@color/nutrimate_peach_container_high</color>
+    <color name="light_outline">@color/nutrimate_outline</color>
+    <color name="light_outline_variant">@color/nutrimate_outline_variant</color>
+    <color name="light_inverse_surface">#4A0A1E</color>
+    <color name="light_inverse_on_surface">#FFF7F3</color>
 
-    <!-- Legacy gradient start/end kept for the synced splash gradient drawable -->
-    <color name="splash_gradient_start">#00652C</color>
-    <color name="splash_gradient_end">#15803D</color>
+    <color name="surface_container_lowest">@color/nutrimate_paper</color>
+    <color name="surface_container_low">#FDFAF8</color>
+    <color name="surface_container">@color/nutrimate_peach_container</color>
+    <color name="surface_container_high">@color/nutrimate_peach_container_high</color>
+    <color name="on_surface_variant">@color/nutrimate_ink_muted</color>
+    <color name="secondary_text">@color/nutrimate_ink_muted</color>
 
-    <!-- Additional NutriMate tokens -->
-    <color name="on_lime_glow">#181D17</color>
-    <color name="warning">#D97706</color>
-    <color name="on_warning">#2A2A2A</color>
-    <color name="success">#15803D</color>
-    <color name="water_bright">#2575FC</color>
-    <color name="light_secondary_light">#93CCFF</color>
+    <!-- Nama lama "lime" kini memetakan peach, dengan teks gelap di atasnya. -->
+    <color name="lime_glow">@color/nutrimate_peach</color>
+    <color name="on_lime_glow">@color/nutrimate_ink</color>
+
+    <!-- Gradient splash mengikuti marun, bukan hijau. -->
+    <color name="splash_gradient_start">@color/nutrimate_burgundy</color>
+    <color name="splash_gradient_end">@color/nutrimate_burgundy_soft</color>
+
+    <!-- Token tambahan yang tetap dipakai komponen lama. -->
+    <color name="warning">@color/nutrimate_terracotta</color>
+    <color name="on_warning">@color/nutrimate_ink</color>
+    <color name="success">@color/nutrimate_burgundy_deep</color>
+    <color name="water_bright">@color/nutrimate_burgundy_soft</color>
+    <color name="light_secondary_light">@color/nutrimate_peach_soft</color>
     <color name="scrim_black">#66000000</color>
 </resources>

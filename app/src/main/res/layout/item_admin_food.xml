@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/light_surface_container_lowest"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/light_outline_variant"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <FrameLayout
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:background="@color/light_surface_container">
+                <ImageView android:id="@+id/ivAdminFoodImage" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Foto makanan" android:scaleType="centerCrop" android:visibility="gone" />
+                <ImageView android:id="@+id/ivAdminFoodPlaceholder" android:layout_width="match_parent" android:layout_height="match_parent" android:contentDescription="Ilustrasi menu" android:padding="22dp" android:src="@drawable/ic_restaurant" app:tint="@color/light_primary" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tvAdminFoodCategory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_primary" android:fontFamily="@font/plus_jakarta_sans_semibold" android:paddingStart="8dp" android:paddingTop="3dp" android:paddingEnd="8dp" android:paddingBottom="3dp" android:text="Menu Seimbang" android:textColor="@color/light_on_primary" android:textSize="10sp" />
+                <TextView android:id="@+id/tvAdminFoodName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:text="Nama Makanan" android:textColor="@color/light_on_surface" android:textSize="14sp" />
+                <TextView android:id="@+id/tvAdminFoodCalories" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:fontFamily="@font/plus_jakarta_sans_regular" android:text="0 kkal" android:textColor="@color/light_primary" android:textSize="12sp" />
+                <TextView android:id="@+id/tvAdminFoodMacros" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:fontFamily="@font/plus_jakarta_sans_regular" android:text="Protein 0g | Karbo 0g | Lemak 0g" android:textColor="@color/light_on_surface_variant" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="8dp">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAdminEditFood" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="40dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:minWidth="0dp" android:text="Edit" android:textAllCaps="false" android:textColor="@color/light_primary" android:textSize="12sp" app:icon="@drawable/ic_edit" app:iconSize="16dp" app:iconTint="@color/light_primary" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAdminDeleteFood" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="40dp" android:fontFamily="@font/plus_jakarta_sans_semibold" android:minWidth="0dp" android:text="Hapus" android:textAllCaps="false" android:textColor="@color/light_error" android:textSize="12sp" app:icon="@drawable/ic_delete" app:iconSize="16dp" app:iconTint="@color/light_error" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

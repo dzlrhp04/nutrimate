@@ -45,6 +45,12 @@
         <item name="cornerSize">24dp</item>
     </style>
 
+    <!-- Avatar profil: lingkaran sempurna untuk foto pengguna. -->
+    <style name="ShapeAppearance.NutriMate.Avatar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
     <!-- Splash window: matches the #F6FBF2 design background, no white flash -->
     <style name="Theme.NutriMate.Splash" parent="Theme.NutriMate">
         <item name="android:windowBackground">@color/splash_background</item>
