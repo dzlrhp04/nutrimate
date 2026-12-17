@@ -1,19 +1,13 @@
 package com.example.nutrimate.data.entity
 
-import androidx.room.Entity
-import androidx.room.Index
-import androidx.room.PrimaryKey
-
-/** Catatan konsumsi air minum mahasiswa. */
-@Entity(
-    tableName = "water_consumptions",
-    indices = [Index(value = ["userId", "date"])]
-)
+/**
+ * Model catatan konsumsi air minum mahasiswa di Cloud Firestore (koleksi "water_consumptions").
+ */
 data class WaterConsumptionEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val userId: Long,
-    val amountMl: Int,
-    val date: String,
-    val time: String,
+    val id: Long = 0L,
+    val userId: Long = 0L,
+    val amountMl: Int = 0,
+    val date: String = "",
+    val time: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )

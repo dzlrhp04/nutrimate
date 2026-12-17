@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -176,6 +176,64 @@
                     app:iconTint="@color/light_on_primary"
                     app:rippleColor="#33FFFFFF" />
 
+                <!-- Pembatas "atau" -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="@color/light_outline_variant" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="12dp"
+                        android:fontFamily="@font/plus_jakarta_sans_regular"
+                        android:text="atau"
+                        android:textColor="@color/light_on_surface_variant"
+                        android:textSize="12sp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:background="@color/light_outline_variant" />
+                </LinearLayout>
+
+                <!-- Google Sign-In Button (State 1) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGoogleSignInChoice"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:gravity="center"
+                    android:insetBottom="0dp"
+                    android:insetTop="0dp"
+                    android:letterSpacing="0.007"
+                    android:text="Masuk dengan Google"
+                    android:textAllCaps="false"
+                    android:textColor="@color/light_on_surface"
+                    android:textSize="14sp"
+                    app:backgroundTint="@color/white"
+                    app:cornerRadius="25dp"
+                    app:icon="@drawable/ic_google"
+                    app:iconGravity="textStart"
+                    app:iconPadding="10dp"
+                    app:iconSize="20dp"
+                    app:iconTint="@null"
+                    app:rippleColor="#1A000000"
+                    app:strokeColor="@color/light_outline_variant" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGoRegister"
                     style="@style/Widget.Material3.Button.OutlinedButton"
@@ -339,10 +397,36 @@
                     app:elevation="1dp"
                     app:rippleColor="#33FFFFFF" />
 
+                <!-- Google Sign-In Button (State 2) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGoogleSignInForm"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:gravity="center"
+                    android:insetBottom="0dp"
+                    android:insetTop="0dp"
+                    android:letterSpacing="0.007"
+                    android:text="Masuk dengan Google"
+                    android:textAllCaps="false"
+                    android:textColor="@color/light_on_surface"
+                    android:textSize="14sp"
+                    app:backgroundTint="@color/white"
+                    app:cornerRadius="24dp"
+                    app:icon="@drawable/ic_google"
+                    app:iconGravity="textStart"
+                    app:iconPadding="10dp"
+                    app:iconSize="20dp"
+                    app:iconTint="@null"
+                    app:rippleColor="#1A000000"
+                    app:strokeColor="@color/light_outline_variant" />
+
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="16dp"
                     android:background="@color/light_outline_variant" />
 
                 <!-- Switch role -->
@@ -350,7 +434,7 @@
                     android:id="@+id/btnSwitchRole"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="12dp"
                     android:fontFamily="@font/plus_jakarta_sans_semibold"
                     android:gravity="center"
                     android:insetBottom="0dp"
@@ -403,4 +487,3 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </ScrollView>
-

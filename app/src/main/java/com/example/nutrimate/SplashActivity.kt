@@ -10,12 +10,13 @@ import com.example.nutrimate.activities.LoginActivity
 import com.example.nutrimate.activities.SellerMainActivity
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.UserEntity
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Splash screen: menampilkan logo, menyiapkan data awal (seed),
- * lalu mengarahkan pengguna ke login atau dashboard sesuai sesi.
+ * Splash screen: menampilkan logo, menyiapkan data awal Cloud Firestore (seed),
+ * lalu mengarahkan pengguna ke login atau dashboard sesuai sesi Firebase Auth.
  */
 class SplashActivity : AppCompatActivity() {
 
@@ -23,29 +24,36 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
 
-        // Gentle floating logo animation (3s ease-in-out loop, matching the HTML design)
         findViewById<ImageView>(R.id.iv_splash_logo).startAnimation(
             AnimationUtils.loadAnimation(this, R.anim.gentle_float)
         )
 
         val app = application as NutriMateApp
         val session = SessionManager(this)
+        val auth = FirebaseAuth.getInstance()
 
         lifecycleScope.launch {
-            // Pastikan akun & menu demo tersedia saat pertama kali dibuka.
             runCatching { app.repository.seedIfNeeded() }
 
-            // Biarkan animasi splash terlihat sebentar.
             delay(1500)
 
             val userId = session.getUserId()
-            if (userId > 0L) {
-                val user = runCatching { app.repository.users.getById(userId) }.getOrNull()
+            val firebaseUser = auth.currentUser
+
+            if (userId > 0L && firebaseUser != null) {
+                val user = runCatching {
+                    app.repository.users.getById(userId)
+                        ?: app.repository.users.findByUid(firebaseUser.uid)
+                }.getOrNull()
+
                 if (user != null) {
+                    session.saveSession(user.id, user.role)
                     openDashboard(user.role)
                     return@launch
                 }
-                // Sesi menunjuk akun yang sudah tidak ada -> bersihkan sesi.
+                session.clearSession()
+                auth.signOut()
+            } else if (userId > 0L && firebaseUser == null) {
                 session.clearSession()
             }
             openLogin()

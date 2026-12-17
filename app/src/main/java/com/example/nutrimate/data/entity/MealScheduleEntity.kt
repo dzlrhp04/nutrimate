@@ -1,20 +1,18 @@
 package com.example.nutrimate.data.entity
 
-import androidx.room.Entity
-import androidx.room.Index
-import androidx.room.PrimaryKey
+import com.google.firebase.firestore.PropertyName
 
-/** Jadwal makan harian milik mahasiswa. */
-@Entity(
-    tableName = "meal_schedules",
-    indices = [Index(value = ["userId"])]
-)
+/**
+ * Model jadwal makan harian milik mahasiswa di Cloud Firestore (koleksi "meal_schedules").
+ */
 data class MealScheduleEntity(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val userId: Long,
-    val mealType: String,
-    val time: String,
-    val targetCalories: Int,
-    val isEnabled: Boolean = true,
+    val id: Long = 0L,
+    val userId: Long = 0L,
+    val mealType: String = "",
+    val time: String = "",
+    val targetCalories: Int = 0,
+    @get:PropertyName("isEnabled")
+    @set:PropertyName("isEnabled")
+    var isEnabled: Boolean = true,
     val createdAt: Long = System.currentTimeMillis()
 )

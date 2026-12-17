@@ -18,11 +18,14 @@ import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.UserEntity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.UserProfileChangeRequest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 /**
  * Halaman pendaftaran akun dengan pilihan peran Mahasiswa atau Penjual.
- * Semua data disimpan ke Room, lalu sesi login langsung dibuat.
+ * Akun dibuat di Firebase Authentication dan profilnya disimpan di Cloud Firestore.
  */
 class RegisterActivity : AppCompatActivity() {
 
@@ -42,6 +45,7 @@ class RegisterActivity : AppCompatActivity() {
     private var selectedRole = UserEntity.ROLE_STUDENT
     private val app by lazy { application as NutriMateApp }
     private val session by lazy { SessionManager(this) }
+    private val auth by lazy { FirebaseAuth.getInstance() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -159,12 +163,26 @@ class RegisterActivity : AppCompatActivity() {
                     return@launch
                 }
 
+                // 1. Daftarkan akun ke Firebase Authentication
+                val authResult = auth.createUserWithEmailAndPassword(email, password).await()
+                val firebaseUser = authResult.user
+                    ?: throw IllegalStateException("Gagal membuat akun Firebase Auth")
+
+                runCatching {
+                    val profileUpdates = UserProfileChangeRequest.Builder()
+                        .setDisplayName(fullName)
+                        .build()
+                    firebaseUser.updateProfile(profileUpdates).await()
+                }
+
+                // 2. Simpan data profil user ke Cloud Firestore
                 val userId = app.repository.users.insert(
                     UserEntity(
+                        firebaseUid = firebaseUser.uid,
                         fullName = fullName,
                         email = email,
                         username = username,
-                        password = password,
+                        password = "",
                         role = selectedRole,
                         storeName = if (selectedRole == UserEntity.ROLE_SELLER) storeName else "",
                         calorieTarget = 2000,
@@ -172,6 +190,7 @@ class RegisterActivity : AppCompatActivity() {
                     )
                 )
 
+                // 3. Buat jadwal makan default untuk mahasiswa di Firestore
                 if (selectedRole == UserEntity.ROLE_STUDENT) {
                     app.repository.createDefaultSchedules(userId, 2000)
                 }
@@ -191,7 +210,7 @@ class RegisterActivity : AppCompatActivity() {
                 setLoading(false)
                 Toast.makeText(
                     this@RegisterActivity,
-                    "Gagal mendaftar: ${e.message}",
+                    "Gagal mendaftar: ${e.localizedMessage ?: e.message}",
                     Toast.LENGTH_LONG
                 ).show()
             }

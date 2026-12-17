@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "387726433741",
+    "project_id": "nutrimate-e22c9",
+    "storage_bucket": "nutrimate-e22c9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:387726433741:android:e2889037e3e9b08f007884",
+        "android_client_info": {
+          "package_name": "com.example.nutrimate"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "387726433741-5o2984qeidd2tprh061l5mf4eaji4irr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.nutrimate",
+            "certificate_hash": "d6c8eed4fbc05e60187f48275661e106f5f75408"
+          }
+        },
+        {
+          "client_id": "387726433741-rcuvnggqvkeqav6vci93l61l99j6fnce.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUeV_EBxSHaL0kwFpB4objmmbFOIe8HtI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "387726433741-rcuvnggqvkeqav6vci93l61l99j6fnce.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
