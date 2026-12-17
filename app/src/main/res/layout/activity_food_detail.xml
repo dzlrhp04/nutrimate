@@ -301,9 +301,8 @@
                     <TextView
                         android:layout_width="34dp"
                         android:layout_height="34dp"
-                        android:background="@drawable/bg_circle_white"
+                        android:background="@drawable/baseline_error"
                         android:gravity="center"
-                        android:text="ℹ️"
                         android:textSize="16sp" />
 
                     <TextView

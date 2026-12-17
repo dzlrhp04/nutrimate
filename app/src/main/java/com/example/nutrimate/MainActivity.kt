@@ -117,12 +117,14 @@ class MainActivity : AppCompatActivity() {
         val initial = header.findViewById<TextView>(R.id.tvNavInitial)
         val name = header.findViewById<TextView>(R.id.tvNavName)
         val email = header.findViewById<TextView>(R.id.tvNavEmail)
+        val roleIcon = header.findViewById<TextView>(R.id.tvNavRoleIcon)
         val role = header.findViewById<TextView>(R.id.tvNavRole)
 
         ImageUtils.bindAvatar(avatar, initial, user)
         name.text = user?.fullName ?: "Mahasiswa"
         email.text = user?.email ?: ""
-        role.text = "🎓 Mahasiswa"
+        roleIcon.text = "\uD83C\uDF93"
+        role.text = "Mahasiswa"
     }
 
     private fun showFragment(fragment: androidx.fragment.app.Fragment, tag: String) {
