@@ -221,13 +221,14 @@
                             android:textColor="@color/light_on_surface"
                             android:textSize="13sp" />
 
-                        <TextView
+                        <ImageView
                             android:layout_width="30dp"
                             android:layout_height="30dp"
                             android:background="@drawable/bg_tile_tertiary"
-                            android:gravity="center"
-                            android:text="🔥"
-                            android:textSize="14sp" />
+                            android:contentDescription="Ikon kalori"
+                            android:padding="6dp"
+                            android:src="@drawable/ic_fire"
+                            app:tint="@color/light_on_tertiary_container" />
                     </LinearLayout>
 
                     <FrameLayout
@@ -313,13 +314,14 @@
                             android:textColor="@color/light_on_surface"
                             android:textSize="13sp" />
 
-                        <TextView
+                        <ImageView
                             android:layout_width="30dp"
                             android:layout_height="30dp"
                             android:background="@drawable/bg_tile_secondary"
-                            android:gravity="center"
-                            android:text="💧"
-                            android:textSize="14sp" />
+                            android:contentDescription="Ikon air minum"
+                            android:padding="6dp"
+                            android:src="@drawable/ic_water"
+                            app:tint="@color/light_secondary" />
                     </LinearLayout>
 
                     <TextView
@@ -409,13 +411,14 @@
                     android:orientation="vertical"
                     android:padding="12dp">
 
-                    <TextView
+                    <ImageView
                         android:layout_width="38dp"
                         android:layout_height="38dp"
                         android:background="@drawable/bg_tile_lime"
-                        android:gravity="center"
-                        android:text="🥗"
-                        android:textSize="18sp" />
+                        android:contentDescription="Cari menu sehat"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_nutrition"
+                        app:tint="@color/on_lime_glow" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -450,13 +453,14 @@
                     android:orientation="vertical"
                     android:padding="12dp">
 
-                    <TextView
+                    <ImageView
                         android:layout_width="38dp"
                         android:layout_height="38dp"
                         android:background="@drawable/bg_tile_tertiary"
-                        android:gravity="center"
-                        android:text="🍱"
-                        android:textSize="18sp" />
+                        android:contentDescription="Jadwal makan"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/light_on_tertiary_container" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -491,13 +495,14 @@
                     android:orientation="vertical"
                     android:padding="12dp">
 
-                    <TextView
+                    <ImageView
                         android:layout_width="38dp"
                         android:layout_height="38dp"
                         android:background="@drawable/bg_tile_secondary"
-                        android:gravity="center"
-                        android:text="💧"
-                        android:textSize="18sp" />
+                        android:contentDescription="Minum air"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_water"
+                        app:tint="@color/light_secondary" />
 
                     <TextView
                         android:layout_width="match_parent"

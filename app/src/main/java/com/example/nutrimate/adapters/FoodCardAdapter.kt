@@ -8,11 +8,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.nutrimate.R
 import com.example.nutrimate.data.entity.FoodEntity
-import com.example.nutrimate.util.DateUtils
 import com.example.nutrimate.util.ImageUtils
+import com.google.android.material.button.MaterialButton
 
 /**
- * Adapter kartu makanan untuk Beranda dan halaman Jelajahi.
+ * Adapter kartu makanan untuk Beranda dan katalog List Menu.
+ * Kartu bersifat read-only: hanya tombol "Lihat Detail" yang tersedia.
  */
 class FoodCardAdapter(
     private val onClick: (FoodEntity) -> Unit
@@ -40,27 +41,35 @@ class FoodCardAdapter(
 
     inner class FoodViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val image: ImageView = itemView.findViewById(R.id.ivFoodImage)
-        private val emoji: TextView = itemView.findViewById(R.id.tvFoodEmoji)
+        private val placeholder: ImageView = itemView.findViewById(R.id.ivFoodPlaceholder)
         private val badge: TextView = itemView.findViewById(R.id.tvFoodBadge)
-        private val store: TextView = itemView.findViewById(R.id.tvFoodStore)
         private val calories: TextView = itemView.findViewById(R.id.tvFoodCalories)
         private val name: TextView = itemView.findViewById(R.id.tvFoodName)
-        private val price: TextView = itemView.findViewById(R.id.tvFoodPrice)
         private val meta: TextView = itemView.findViewById(R.id.tvFoodMeta)
+        private val macros: TextView = itemView.findViewById(R.id.tvFoodMacros)
+        private val description: TextView = itemView.findViewById(R.id.tvFoodDescription)
+        private val buttonView: MaterialButton = itemView.findViewById(R.id.btnFoodView)
 
         fun bind(food: FoodEntity) {
-            ImageUtils.bindFoodImage(image, emoji, food)
-            store.text = food.storeName
+            ImageUtils.bindFoodImage(image, placeholder, food)
             name.text = food.name
-            price.text = DateUtils.rupiah(food.price)
             calories.text = "${food.calories} kkal"
-            meta.text = "★ 4.9 · ${food.portion.ifBlank { "1 Porsi" }}"
+            meta.text = food.portion.ifBlank { "1 Porsi" }
+            macros.text = "Protein ${food.protein} g · Karbo ${food.carbs} g · Lemak ${food.fat} g"
+            description.text = food.description.ifBlank { "Belum ada deskripsi singkat untuk menu ini." }
+
             badge.text = when {
+                !food.isAvailable -> "Tidak tersedia"
                 food.protein >= 25 -> "Tinggi Protein"
                 food.calories <= 350 -> "Rendah Kalori"
                 else -> "Menu Sehat"
             }
+            badge.setBackgroundResource(
+                if (food.isAvailable) R.drawable.bg_pill_primary else R.drawable.bg_pill_neutral
+            )
+
             itemView.setOnClickListener { onClick(food) }
+            buttonView.setOnClickListener { onClick(food) }
         }
     }
 }

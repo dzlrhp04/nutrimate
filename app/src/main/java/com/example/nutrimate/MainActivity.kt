@@ -12,7 +12,6 @@ import com.example.nutrimate.activities.AddConsumptionActivity
 import com.example.nutrimate.activities.EditProfileActivity
 import com.example.nutrimate.activities.LoginActivity
 import com.example.nutrimate.activities.NotificationsActivity
-import com.example.nutrimate.activities.SellerMainActivity
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.UserEntity
 import com.example.nutrimate.fragments.CalorieFragment
@@ -22,24 +21,25 @@ import com.example.nutrimate.fragments.MealScheduleFragment
 import com.example.nutrimate.fragments.ProfileFragment
 import com.example.nutrimate.fragments.WaterFragment
 import com.example.nutrimate.util.ImageUtils
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.nutrimate.util.TopAppBar
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 /**
- * Activity utama untuk role Mahasiswa.
- * Berisi Bottom Navigation (5 tab) dan Navigation Drawer (menu tambahan + logout).
+ * Activity utama NutriMate untuk mahasiswa.
+ * Navigasi antarhalaman memakai Navigation Drawer dan tombol kembali;
+ * tidak ada bottom navigation bar.
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var drawerLayout: DrawerLayout
-    private lateinit var bottomNav: BottomNavigationView
     private lateinit var navigationView: NavigationView
+    private lateinit var toolbar: MaterialToolbar
     private lateinit var session: SessionManager
     private lateinit var app: NutriMateApp
-    private var currentTab = R.id.nav_home
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,38 +51,17 @@ class MainActivity : AppCompatActivity() {
             goToLogin()
             return
         }
-        if (session.isSeller()) {
-            startActivity(Intent(this, SellerMainActivity::class.java))
-            finish()
-            return
-        }
 
         setContentView(R.layout.activity_main)
         drawerLayout = findViewById(R.id.drawerLayout)
-        bottomNav = findViewById(R.id.bottomNav)
         navigationView = findViewById(R.id.navigationView)
-
-        setupBottomNavigation(savedInstanceState)
-        setupDrawer()
-    }
-
-    private fun setupBottomNavigation(savedInstanceState: Bundle?) {
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> showFragment(HomeFragment(), "home")
-                R.id.nav_explore -> showFragment(ExploreFragment(), "explore")
-                R.id.nav_calorie -> showFragment(CalorieFragment(), "calorie")
-                R.id.nav_water -> showFragment(WaterFragment(), "water")
-                R.id.nav_profile -> showFragment(ProfileFragment(), "profile")
-                else -> return@setOnItemSelectedListener false
-            }
-            currentTab = item.itemId
-            true
-        }
+        toolbar = TopAppBar.menu(this, R.id.topAppBar, "Beranda") { openDrawer() }
 
         if (savedInstanceState == null) {
-            bottomNav.selectedItemId = R.id.nav_home
+            showFragment(HomeFragment(), "home", addToBackStack = false)
         }
+        supportFragmentManager.addOnBackStackChangedListener { updateToolbarTitle() }
+        setupDrawer()
     }
 
     private fun setupDrawer() {
@@ -94,12 +73,12 @@ class MainActivity : AppCompatActivity() {
         navigationView.setNavigationItemSelectedListener { item ->
             drawerLayout.closeDrawer(GravityCompat.START)
             when (item.itemId) {
-                R.id.drawer_home -> selectTab(R.id.nav_home)
-                R.id.drawer_explore -> selectTab(R.id.nav_explore)
-                R.id.drawer_calorie -> selectTab(R.id.nav_calorie)
-                R.id.drawer_water -> selectTab(R.id.nav_water)
+                R.id.drawer_home -> openHome()
+                R.id.drawer_explore -> openExplore()
+                R.id.drawer_calorie -> openCalorie()
+                R.id.drawer_water -> openWater()
                 R.id.drawer_schedule -> openMealSchedule()
-                R.id.drawer_profile -> selectTab(R.id.nav_profile)
+                R.id.drawer_profile -> openProfile()
                 R.id.drawer_logout -> showLogoutDialog()
             }
             true
@@ -107,7 +86,7 @@ class MainActivity : AppCompatActivity() {
 
         navigationView.getHeaderView(0).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
-            selectTab(R.id.nav_profile)
+            openProfile()
         }
     }
 
@@ -117,24 +96,59 @@ class MainActivity : AppCompatActivity() {
         val initial = header.findViewById<TextView>(R.id.tvNavInitial)
         val name = header.findViewById<TextView>(R.id.tvNavName)
         val email = header.findViewById<TextView>(R.id.tvNavEmail)
-        val roleIcon = header.findViewById<TextView>(R.id.tvNavRoleIcon)
-        val role = header.findViewById<TextView>(R.id.tvNavRole)
 
         ImageUtils.bindAvatar(avatar, initial, user)
         name.text = user?.fullName ?: "Mahasiswa"
         email.text = user?.email ?: ""
-        roleIcon.text = "\uD83C\uDF93"
-        role.text = "Mahasiswa"
     }
 
-    private fun showFragment(fragment: androidx.fragment.app.Fragment, tag: String) {
-        supportFragmentManager.beginTransaction()
+    private fun showFragment(
+        fragment: androidx.fragment.app.Fragment,
+        tag: String,
+        addToBackStack: Boolean = true
+    ) {
+        val transaction = supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment, tag)
-            .commit()
+        if (addToBackStack) transaction.addToBackStack(tag)
+        transaction.commit()
+        toolbar.title = titleForTag(tag)
     }
 
-    fun selectTab(itemId: Int) {
-        bottomNav.selectedItemId = itemId
+    private fun titleForTag(tag: String): String = when (tag) {
+        "explore" -> "List Menu"
+        "calorie" -> "Pelacak Kalori"
+        "water" -> "Air Minum"
+        "schedule" -> "Jadwal Makan"
+        "profile" -> "Profil Saya"
+        else -> "Beranda"
+    }
+
+    private fun updateToolbarTitle() {
+        val currentTag = listOf("home", "explore", "calorie", "water", "schedule", "profile")
+            .firstOrNull { tag ->
+                supportFragmentManager.findFragmentByTag(tag)?.isVisible == true
+            }
+        toolbar.title = titleForTag(currentTag ?: "home")
+    }
+
+    fun openHome() {
+        showFragment(HomeFragment(), "home")
+    }
+
+    fun openExplore() {
+        showFragment(ExploreFragment(), "explore")
+    }
+
+    fun openCalorie() {
+        showFragment(CalorieFragment(), "calorie")
+    }
+
+    fun openWater() {
+        showFragment(WaterFragment(), "water")
+    }
+
+    fun openProfile() {
+        showFragment(ProfileFragment(), "profile")
     }
 
     fun openMealSchedule() {
@@ -181,12 +195,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START)
-        } else if (bottomNav.selectedItemId != currentTab) {
-            bottomNav.selectedItemId = currentTab
-        } else {
-            super.onBackPressed()
+        when {
+            drawerLayout.isDrawerOpen(GravityCompat.START) ->
+                drawerLayout.closeDrawer(GravityCompat.START)
+            supportFragmentManager.backStackEntryCount > 0 ->
+                supportFragmentManager.popBackStack()
+            else -> super.onBackPressed()
         }
     }
 }

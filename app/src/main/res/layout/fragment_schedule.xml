@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -14,49 +14,17 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingStart="16dp"
-        android:paddingTop="22dp"
+        android:paddingTop="12dp"
         android:paddingEnd="16dp"
         android:paddingBottom="24dp">
 
-        <LinearLayout
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/rubik_semibold"
-                    android:text="Jadwal Makan"
-                    android:textColor="@color/light_on_surface"
-                    android:textSize="24sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Atur waktu makan agar gizimu tetap seimbang"
-                    android:textColor="@color/light_on_surface_variant"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <ImageButton
-                android:id="@+id/btnScheduleMenu"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_circle_white"
-                android:contentDescription="Buka menu"
-                android:padding="11dp"
-                android:src="@drawable/ic_menu"
-                app:tint="@color/light_on_surface" />
-        </LinearLayout>
+            android:fontFamily="@font/plus_jakarta_sans_regular"
+            android:text="Atur waktu makan agar gizimu tetap seimbang"
+            android:textColor="@color/light_on_surface_variant"
+            android:textSize="12sp" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -99,15 +67,32 @@
                         android:textSize="12sp" />
                 </LinearLayout>
 
-                <TextView
+                <ImageView
                     android:layout_width="44dp"
                     android:layout_height="44dp"
                     android:background="@drawable/bg_circle_white"
-                    android:gravity="center"
-                    android:text="⏰"
-                    android:textSize="20sp" />
+                    android:contentDescription="Ikon jadwal"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/on_lime_glow" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddSchedule"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/plus_jakarta_sans_semibold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Tambah Jadwal Makan"
+            android:textAllCaps="false"
+            android:textColor="@color/light_on_primary"
+            app:backgroundTint="@color/light_primary"
+            app:cornerRadius="25dp"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/light_on_primary" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -154,22 +139,6 @@
             android:layout_marginTop="10dp"
             android:nestedScrollingEnabled="false" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddSchedule"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="14dp"
-            android:fontFamily="@font/plus_jakarta_sans_semibold"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="Tambah Jadwal Makan"
-            android:textAllCaps="false"
-            android:textColor="@color/light_on_primary"
-            app:backgroundTint="@color/light_primary"
-            app:cornerRadius="25dp"
-            app:icon="@drawable/ic_add"
-            app:iconTint="@color/light_on_primary" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -179,12 +148,13 @@
             android:orientation="horizontal"
             android:padding="14dp">
 
-            <TextView
+            <ImageView
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:gravity="center"
-                android:text="💡"
-                android:textSize="18sp" />
+                android:contentDescription="Tips jadwal"
+                android:padding="4dp"
+                android:src="@drawable/ic_lightbulb"
+                app:tint="@color/light_primary" />
 
             <TextView
                 android:layout_width="0dp"

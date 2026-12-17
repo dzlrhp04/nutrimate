@@ -18,6 +18,7 @@ import com.example.nutrimate.adapters.NotificationAdapter
 import com.example.nutrimate.adapters.NotificationItem
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.notifications.NotificationHelper
+import com.example.nutrimate.util.TopAppBar
 import kotlinx.coroutines.launch
 
 /**
@@ -35,6 +36,7 @@ class NotificationsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_notifications)
 
+        TopAppBar.back(this, R.id.topAppBar, "Notifikasi")
         NotificationHelper.ensureChannel(this)
         requestNotifPermissionIfNeeded()
 
@@ -43,8 +45,6 @@ class NotificationsActivity : AppCompatActivity() {
             layoutManager = LinearLayoutManager(this@NotificationsActivity)
             adapter = this@NotificationsActivity.adapter
         }
-        findViewById<View>(R.id.btnNotificationsBack).setOnClickListener { finish() }
-
         loadReminders()
     }
 
@@ -71,20 +71,11 @@ class NotificationsActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
-            val schedules = if (session.isStudent()) {
-                app.repository.schedules.getEnabledByUser(userId)
-            } else {
-                emptyList()
-            }
+            val schedules = app.repository.schedules.getEnabledByUser(userId)
 
             val items = schedules.map { schedule ->
                 NotificationItem(
-                    emoji = when (schedule.mealType) {
-                        "Sarapan" -> "🌅"
-                        "Makan Siang" -> "☀️"
-                        "Makan Malam" -> "🌙"
-                        else -> "🍎"
-                    },
+                    mealType = schedule.mealType,
                     title = "Waktunya ${schedule.mealType}",
                     message = if (schedule.targetCalories > 0) {
                         "Pengingat popup pukul ${schedule.time} (target ${schedule.targetCalories} kkal). " +

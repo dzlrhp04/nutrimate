@@ -12,7 +12,6 @@ import com.example.nutrimate.NutriMateApp
 import com.example.nutrimate.R
 import com.example.nutrimate.activities.LoginActivity
 import com.example.nutrimate.activities.NotificationsActivity
-import com.example.nutrimate.activities.SellerMainActivity
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.UserEntity
 import com.example.nutrimate.util.DateUtils
@@ -22,7 +21,7 @@ import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.launch
 
 /**
- * Halaman Profil untuk mahasiswa maupun penjual.
+ * Halaman Profil mahasiswa.
  * Menampilkan data akun, target harian, dan aksi pengaturan.
  */
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
@@ -33,17 +32,8 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.findViewById<View>(R.id.btnProfileMenu).setOnClickListener {
-            when (val host = activity) {
-                is MainActivity -> host.openDrawer()
-                is SellerMainActivity -> host.openDrawer()
-            }
-        }
         view.findViewById<View>(R.id.btnEditProfile).setOnClickListener {
-            when (val host = activity) {
-                is MainActivity -> host.openEditProfile()
-                is SellerMainActivity -> host.openEditProfile()
-            }
+            (activity as? MainActivity)?.openEditProfile()
         }
         view.findViewById<View>(R.id.cardProfileNotifications).setOnClickListener {
             startActivity(Intent(requireContext(), NotificationsActivity::class.java))
@@ -65,7 +55,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         viewLifecycleOwner.lifecycleScope.launch {
             val user = app.repository.users.getById(userId) ?: return@launch
             val root = view ?: return@launch
-            val isSeller = user.role == UserEntity.ROLE_SELLER
 
             ImageUtils.bindAvatar(
                 root.findViewById<ImageView>(R.id.ivProfilePhoto),
@@ -74,12 +63,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             )
             root.findViewById<TextView>(R.id.tvProfileName).text = user.fullName
             root.findViewById<TextView>(R.id.tvProfileEmail).text = user.email
-            root.findViewById<TextView>(R.id.tvProfileRole).text =
-                if (isSeller) "🏪 Penjual" else "🎓 Mahasiswa"
-
-            val storeView = root.findViewById<TextView>(R.id.tvProfileStore)
-            storeView.visibility = if (isSeller && user.storeName.isNotBlank()) View.VISIBLE else View.GONE
-            storeView.text = user.storeName
+            root.findViewById<TextView>(R.id.tvProfileRole).text = "Mahasiswa"
 
             root.findViewById<TextView>(R.id.tvProfileCalorieTarget).text =
                 DateUtils.thousand(user.calorieTarget)
@@ -92,14 +76,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
             val thirdValue = root.findViewById<TextView>(R.id.tvProfileThirdValue)
             val thirdLabel = root.findViewById<TextView>(R.id.tvProfileThirdLabel)
-            if (isSeller) {
-                thirdValue.text = app.repository.foods.countBySeller(userId).toString()
-                thirdLabel.text = "Menu Aktif"
-            } else {
-                val schedules = app.repository.schedules.getEnabledByUser(userId)
-                thirdValue.text = schedules.size.toString()
-                thirdLabel.text = "Jadwal Aktif"
-            }
+            val schedules = app.repository.schedules.getEnabledByUser(userId)
+            thirdValue.text = schedules.size.toString()
+            thirdLabel.text = "Jadwal Aktif"
         }
     }
 
@@ -107,11 +86,10 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Tips Sehat NutriMate")
             .setMessage(
-                "🥗 Catat makanan setelah benar-benar makan agar kalori akurat." +
-                    "💧 Minum air sedikit-sedikit, minimal 8 gelas sehari." +
-                    "⏰ Atur jadwal makan supaya pola makan lebih teratur." +
-                    "🎯 Sesuaikan target kalori & air di menu Edit Profil." +
-                    "🏪 Penjual: menu yang aktif otomatis muncul di halaman Jelajahi."
+                "Catat makanan setelah benar-benar makan agar kalori akurat.\n" +
+                    "Minum air sedikit-sedikit, minimal 8 gelas sehari.\n" +
+                    "Atur jadwal makan supaya pola makan lebih teratur.\n" +
+                    "Sesuaikan target kalori & air di menu Edit Profil."
             )
             .setPositiveButton("Mengerti", null)
             .show()

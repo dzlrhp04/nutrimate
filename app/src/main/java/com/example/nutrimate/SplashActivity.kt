@@ -7,16 +7,14 @@ import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.nutrimate.activities.LoginActivity
-import com.example.nutrimate.activities.SellerMainActivity
 import com.example.nutrimate.data.SessionManager
-import com.example.nutrimate.data.entity.UserEntity
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
  * Splash screen: menampilkan logo, menyiapkan data awal Cloud Firestore (seed),
- * lalu mengarahkan pengguna ke login atau dashboard sesuai sesi Firebase Auth.
+ * lalu mengarahkan mahasiswa ke login atau beranda sesuai sesi Firebase Auth.
  */
 class SplashActivity : AppCompatActivity() {
 
@@ -47,8 +45,8 @@ class SplashActivity : AppCompatActivity() {
                 }.getOrNull()
 
                 if (user != null) {
-                    session.saveSession(user.id, user.role)
-                    openDashboard(user.role)
+                    session.saveSession(user.id)
+                    openDashboard()
                     return@launch
                 }
                 session.clearSession()
@@ -60,13 +58,8 @@ class SplashActivity : AppCompatActivity() {
         }
     }
 
-    private fun openDashboard(role: String) {
-        val target = if (role == UserEntity.ROLE_SELLER) {
-            SellerMainActivity::class.java
-        } else {
-            MainActivity::class.java
-        }
-        startActivity(Intent(this, target))
+    private fun openDashboard() {
+        startActivity(Intent(this, MainActivity::class.java))
         finish()
     }
 

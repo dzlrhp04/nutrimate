@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.LruCache
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.example.nutrimate.data.entity.FoodEntity
@@ -97,7 +98,7 @@ object ImageUtils {
     private fun getCached(key: String): Bitmap? = synchronized(cache) { cache.get(key) }
     private fun putCached(key: String, bmp: Bitmap) { synchronized(cache) { cache.put(key, bmp) } }
 
-    fun bindFoodImage(imageView: ImageView, emojiView: TextView, food: FoodEntity) {
+    fun bindFoodImage(imageView: ImageView, placeholderView: View, food: FoodEntity) {
         val path = food.imagePath
         val key = cacheKey("food:$path", 720)
         imageView.tag = key
@@ -107,15 +108,15 @@ object ImageUtils {
         if (cached != null) {
             imageView.setImageBitmap(cached)
             imageView.visibility = ImageView.VISIBLE
-            emojiView.visibility = TextView.GONE
+            placeholderView.visibility = View.GONE
             return
         }
 
         // Show placeholder while loading to avoid flicker/empty flash
         imageView.setImageDrawable(null)
         imageView.visibility = ImageView.GONE
-        emojiView.visibility = TextView.VISIBLE
-        emojiView.text = food.emoji
+        placeholderView.visibility = View.VISIBLE
+        
 
         if (path.isBlank()) return
 
@@ -130,12 +131,12 @@ object ImageUtils {
                 if (bitmap != null) {
                     imageView.setImageBitmap(bitmap)
                     imageView.visibility = ImageView.VISIBLE
-                    emojiView.visibility = TextView.GONE
+                    placeholderView.visibility = View.GONE
                 } else {
                     imageView.setImageDrawable(null)
                     imageView.visibility = ImageView.GONE
-                    emojiView.visibility = TextView.VISIBLE
-                    emojiView.text = food.emoji
+                    placeholderView.visibility = View.VISIBLE
+                    
                 }
             }
         }

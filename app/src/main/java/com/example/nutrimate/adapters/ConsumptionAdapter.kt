@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.nutrimate.R
@@ -38,7 +39,7 @@ class ConsumptionAdapter(
     override fun getItemCount(): Int = items.size
 
     inner class ConsumptionViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val emoji: TextView = itemView.findViewById(R.id.tvConsumptionEmoji)
+        private val icon: ImageView = itemView.findViewById(R.id.ivConsumptionIcon)
         private val meta: TextView = itemView.findViewById(R.id.tvConsumptionMeta)
         private val name: TextView = itemView.findViewById(R.id.tvConsumptionName)
         private val calories: TextView = itemView.findViewById(R.id.tvConsumptionCalories)
@@ -46,7 +47,7 @@ class ConsumptionAdapter(
         private val delete: ImageButton = itemView.findViewById(R.id.btnDeleteConsumption)
 
         fun bind(item: FoodConsumptionEntity) {
-            emoji.text = item.emoji.ifBlank { "🍽️" }
+            icon.setImageResource(mealTypeIcon(item.mealType))
             meta.text = "${item.mealType} · ${item.time}"
             name.text = item.foodName
             calories.text = "${item.calories} kkal"

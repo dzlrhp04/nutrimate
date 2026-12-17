@@ -14,24 +14,20 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/light_surface"
+        android:fitsSystemWindows="true"
         android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/topAppBar"
+            style="@style/Widget.NutriMate.TopAppBar"
+            app:navigationIcon="@drawable/ic_menu"
+            app:title="Beranda" />
 
         <FrameLayout
             android:id="@+id/fragmentContainer"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
-
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNav"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_surface_container_lowest"
-            android:elevation="12dp"
-            app:itemIconTint="@color/bottom_nav_color"
-            app:itemTextColor="@color/bottom_nav_color"
-            app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_nav_student" />
     </LinearLayout>
 
     <com.google.android.material.navigation.NavigationView
@@ -42,7 +38,7 @@
         android:background="@color/light_surface_container_lowest"
         android:fitsSystemWindows="true"
         app:headerLayout="@layout/nav_header"
-        app:itemIconTint="@color/bottom_nav_color"
+        app:itemIconTint="@color/light_primary"
         app:itemTextColor="@color/light_on_surface"
         app:menu="@menu/drawer_student" />
 

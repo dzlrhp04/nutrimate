@@ -15,6 +15,8 @@ import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.FoodConsumptionEntity
 import com.example.nutrimate.data.entity.FoodEntity
 import com.example.nutrimate.util.DateUtils
+import com.example.nutrimate.util.TopAppBar
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -24,14 +26,14 @@ import java.util.Locale
 
 /**
  * Form tambah/ubah catatan makanan.
- * Bisa diisi manual atau mengambil detail dari menu penjual.
+ * Bisa diisi manual atau mengambil detail dari rekomendasi menu sehat.
  */
 class AddConsumptionActivity : AppCompatActivity() {
 
     private val app by lazy { application as NutriMateApp }
     private val session by lazy { SessionManager(this) }
 
-    private lateinit var tvTitle: TextView
+    private lateinit var topBar: MaterialToolbar
     private lateinit var tvDate: TextView
     private lateinit var tvTime: TextView
     private lateinit var etFoodName: EditText
@@ -48,14 +50,13 @@ class AddConsumptionActivity : AppCompatActivity() {
     private var date: String = DateUtils.todayIso()
     private var time: String = DateUtils.nowTime()
     private var selectedFoodId: Long? = null
-    private var selectedEmoji: String = "🍽️"
     private var foodOptions: List<FoodEntity> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_consumption)
 
-        tvTitle = findViewById(R.id.tvConsumptionTitle)
+        topBar = TopAppBar.back(this, R.id.topAppBar, "Catat Makanan")
         tvDate = findViewById(R.id.tvConsumptionDate)
         tvTime = findViewById(R.id.tvConsumptionTime)
         etFoodName = findViewById(R.id.etFoodName)
@@ -80,7 +81,6 @@ class AddConsumptionActivity : AppCompatActivity() {
             )
         )
 
-        findViewById<View>(R.id.btnConsumptionBack).setOnClickListener { finish() }
         findViewById<View>(R.id.btnPickFood).setOnClickListener { showFoodPicker() }
         tvTime.setOnClickListener { showTimePicker() }
         btnSave.setOnClickListener { saveConsumption() }
@@ -93,7 +93,7 @@ class AddConsumptionActivity : AppCompatActivity() {
             foodId > 0L -> loadFood(foodId)
             else -> {
                 etMealType.setText(guessMealType(), false)
-                tvTitle.text = "Catat Makanan"
+                topBar.title = "Catat Makanan"
             }
         }
     }
@@ -125,9 +125,8 @@ class AddConsumptionActivity : AppCompatActivity() {
             date = item.date
             time = item.time
             selectedFoodId = item.foodId
-            selectedEmoji = item.emoji
 
-            tvTitle.text = "Ubah Catatan Makanan"
+            topBar.title = "Ubah Catatan Makanan"
             tvDate.text = DateUtils.formatDateLong(date)
             tvTime.text = time
             etFoodName.setText(item.foodName)
@@ -145,7 +144,7 @@ class AddConsumptionActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val food = app.repository.foods.getById(id) ?: return@launch
             applyFood(food)
-            tvTitle.text = "Catat Makanan"
+            topBar.title = "Catat Makanan"
             if (etMealType.text.isNullOrBlank()) {
                 etMealType.setText(guessMealType(), false)
             }
@@ -163,7 +162,7 @@ class AddConsumptionActivity : AppCompatActivity() {
                 ).show()
                 return@launch
             }
-            val labels = foodOptions.map { "${it.name} · ${it.storeName}" }.toTypedArray()
+            val labels = foodOptions.map { "${it.name} · ${it.calories} kkal" }.toTypedArray()
             MaterialAlertDialogBuilder(this@AddConsumptionActivity)
                 .setTitle("Pilih menu sehat")
                 .setItems(labels) { _, which -> applyFood(foodOptions[which]) }
@@ -174,7 +173,6 @@ class AddConsumptionActivity : AppCompatActivity() {
 
     private fun applyFood(food: FoodEntity) {
         selectedFoodId = food.id
-        selectedEmoji = food.emoji
         etFoodName.setText(food.name)
         etPortion.setText(food.portion.ifBlank { "1 Porsi" })
         etCalories.setText(food.calories.toString())
@@ -222,7 +220,6 @@ class AddConsumptionActivity : AppCompatActivity() {
             return
         }
 
-        val emoji = selectedEmoji.ifBlank { emojiFor(mealType) }
         btnSave.isEnabled = false
         btnSave.text = "Menyimpan..."
 
@@ -236,7 +233,6 @@ class AddConsumptionActivity : AppCompatActivity() {
                             foodName = name,
                             mealType = mealType,
                             portion = portion,
-                            emoji = emoji,
                             calories = calories,
                             protein = protein,
                             carbs = carbs,
@@ -253,7 +249,6 @@ class AddConsumptionActivity : AppCompatActivity() {
                             foodName = name,
                             mealType = mealType,
                             portion = portion,
-                            emoji = emoji,
                             calories = calories,
                             protein = protein,
                             carbs = carbs,
@@ -265,7 +260,7 @@ class AddConsumptionActivity : AppCompatActivity() {
                 }
                 Toast.makeText(
                     this@AddConsumptionActivity,
-                    "Catatan makanan tersimpan 🍱",
+                    "Catatan makanan tersimpan",
                     Toast.LENGTH_SHORT
                 ).show()
                 finish()
@@ -309,13 +304,6 @@ class AddConsumptionActivity : AppCompatActivity() {
             hour < 18 -> "Camilan"
             else -> "Makan Malam"
         }
-    }
-
-    private fun emojiFor(mealType: String): String = when (mealType) {
-        "Sarapan" -> "🍳"
-        "Makan Siang" -> "🍱"
-        "Makan Malam" -> "🍲"
-        else -> "🍎"
     }
 
     companion object {

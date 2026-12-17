@@ -1,21 +1,19 @@
 package com.example.nutrimate.data.entity
 
+import com.google.firebase.firestore.IgnoreExtraProperties
 import com.google.firebase.firestore.PropertyName
 
 /**
- * Model menu makanan yang ditambahkan oleh penjual di Cloud Firestore (koleksi "foods").
- * sellerId menunjuk ke UserEntity dengan role seller.
+ * Model menu rekomendasi makanan sehat di Cloud Firestore (koleksi "foods").
+ * Menu berisi informasi gizi, bukan informasi harga atau transaksi.
  */
+@IgnoreExtraProperties
 data class FoodEntity(
     val id: Long = 0L,
-    val sellerId: Long = 0L,
-    val storeName: String = "",
     val name: String = "",
-    val price: Int = 0,
     val description: String = "",
     val portion: String = "1 Porsi",
     val imagePath: String = "",
-    val emoji: String = "🍽️",
     val calories: Int = 0,
     val protein: Int = 0,
     val carbs: Int = 0,

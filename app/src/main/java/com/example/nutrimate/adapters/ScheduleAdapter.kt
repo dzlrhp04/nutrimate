@@ -3,6 +3,7 @@ package com.example.nutrimate.adapters
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.nutrimate.R
@@ -40,7 +41,7 @@ class ScheduleAdapter(
     override fun getItemCount(): Int = items.size
 
     inner class ScheduleViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val emoji: TextView = itemView.findViewById(R.id.tvScheduleEmoji)
+        private val icon: ImageView = itemView.findViewById(R.id.ivScheduleIcon)
         private val type: TextView = itemView.findViewById(R.id.tvScheduleType)
         private val time: TextView = itemView.findViewById(R.id.tvScheduleTime)
         private val switch: MaterialSwitch = itemView.findViewById(R.id.switchSchedule)
@@ -48,12 +49,7 @@ class ScheduleAdapter(
         private val delete: MaterialButton = itemView.findViewById(R.id.btnDeleteSchedule)
 
         fun bind(item: MealScheduleEntity) {
-            emoji.text = when (item.mealType) {
-                "Sarapan" -> "🌅"
-                "Makan Siang" -> "☀️"
-                "Makan Malam" -> "🌙"
-                else -> "🍎"
-            }
+            icon.setImageResource(mealTypeIcon(item.mealType))
             type.text = item.mealType
             time.text = "${item.time} WIB · Target ${item.targetCalories} kkal"
 

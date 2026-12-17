@@ -1,17 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/loginScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/light_surface"
-    android:fillViewport="true"
     android:fitsSystemWindows="true"
-    android:scrollbars="none"
+    android:orientation="vertical"
     tools:context=".activities.LoginActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        style="@style/Widget.NutriMate.TopAppBar"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="Masuk" />
+
+    <ScrollView
+        android:id="@+id/loginScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/light_surface"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
@@ -19,7 +32,7 @@
         android:paddingEnd="16dp"
         android:paddingBottom="24dp">
 
-        <!-- ============ HEADER: brand mark, greeting, emojis ============ -->
+        <!-- ============ HEADER: brand mark, greeting ============ -->
         <LinearLayout
             android:id="@+id/headerSection"
             android:layout_width="0dp"
@@ -74,15 +87,6 @@
                 android:textColor="@color/light_on_surface_variant"
                 android:textSize="14sp" />
 
-            <LinearLayout
-                android:id="@+id/emojiRow"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:baselineAligned="false"
-                android:gravity="center"
-                android:orientation="horizontal">
-            </LinearLayout>
         </LinearLayout>
 
         <!-- ============ CARD ============ -->
@@ -102,192 +106,21 @@
             app:layout_constraintVertical_bias="0.35"
             app:layout_constraintWidth_max="448dp">
 
-            <!-- ====== STATE 1: PILIH PERAN ====== -->
+            <!-- ====== FORM LOGIN ====== -->
             <LinearLayout
-                android:id="@+id/layoutRoleChoice"
+                android:id="@+id/layoutLoginForm"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/tvLoginRoleTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:text="Pilih cara masuk"
+                    android:text="Masuk ke NutriMate"
                     android:textColor="@color/light_on_surface"
                     android:textSize="16sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:gravity="center"
-                    android:text="Masuk sesuai peranmu di NutriMate"
-                    android:textColor="@color/light_on_surface_variant"
-                    android:textSize="13sp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnChooseStudent"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="20dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:insetBottom="0dp"
-                    android:insetTop="0dp"
-                    android:letterSpacing="0.007"
-                    android:text="Masuk sebagai Mahasiswa"
-                    android:textAllCaps="false"
-                    android:textColor="@color/light_on_primary"
-                    android:textSize="14sp"
-                    app:backgroundTint="@color/light_primary"
-                    app:cornerRadius="26dp"
-                    app:elevation="1dp"
-                    app:icon="@drawable/ic_person"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp"
-                    app:iconSize="20dp"
-                    app:iconTint="@color/light_on_primary"
-                    app:rippleColor="#33FFFFFF" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnChooseSeller"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:insetBottom="0dp"
-                    android:insetTop="0dp"
-                    android:letterSpacing="0.007"
-                    android:text="Masuk sebagai Penjual"
-                    android:textAllCaps="false"
-                    android:textColor="@color/light_on_primary"
-                    android:textSize="14sp"
-                    app:backgroundTint="@color/light_tertiary"
-                    app:cornerRadius="26dp"
-                    app:elevation="1dp"
-                    app:icon="@drawable/ic_store"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp"
-                    app:iconSize="20dp"
-                    app:iconTint="@color/light_on_primary"
-                    app:rippleColor="#33FFFFFF" />
-
-                <!-- Pembatas "atau" -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1"
-                        android:background="@color/light_outline_variant" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="12dp"
-                        android:fontFamily="@font/plus_jakarta_sans_regular"
-                        android:text="atau"
-                        android:textColor="@color/light_on_surface_variant"
-                        android:textSize="12sp" />
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1"
-                        android:background="@color/light_outline_variant" />
-                </LinearLayout>
-
-                <!-- Google Sign-In Button (State 1) -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGoogleSignInChoice"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:insetBottom="0dp"
-                    android:insetTop="0dp"
-                    android:letterSpacing="0.007"
-                    android:text="Masuk dengan Google"
-                    android:textAllCaps="false"
-                    android:textColor="@color/light_on_surface"
-                    android:textSize="14sp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="25dp"
-                    app:icon="@drawable/ic_google"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp"
-                    app:iconSize="20dp"
-                    app:iconTint="@null"
-                    app:rippleColor="#1A000000"
-                    app:strokeColor="@color/light_outline_variant" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGoRegister"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:insetBottom="0dp"
-                    android:insetTop="0dp"
-                    android:letterSpacing="0.007"
-                    android:text="Daftar Akun Baru"
-                    android:textAllCaps="false"
-                    android:textColor="@color/light_primary"
-                    android:textSize="14sp"
-                    app:cornerRadius="24dp"
-                    app:rippleColor="#1A00652C"
-                    app:strokeColor="@color/light_primary" />
-            </LinearLayout>
-
-            <!-- ====== STATE 2: FORM LOGIN ====== -->
-            <LinearLayout
-                android:id="@+id/layoutLoginForm"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageButton
-                        android:id="@+id/btnBackToChoice"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Kembali"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_arrow_back"
-                        app:tint="@color/light_on_surface" />
-
-                    <TextView
-                        android:id="@+id/tvLoginRoleTitle"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/plus_jakarta_sans_semibold"
-                        android:text="Masuk sebagai Mahasiswa"
-                        android:textColor="@color/light_on_surface"
-                        android:textSize="16sp" />
-                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvLoginRoleHint"
@@ -367,8 +200,8 @@
 
                     <ImageButton
                         android:id="@+id/btnTogglePassword"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_gravity="end|center_vertical"
                         android:layout_marginEnd="2dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
@@ -429,29 +262,7 @@
                     android:layout_marginTop="16dp"
                     android:background="@color/light_outline_variant" />
 
-                <!-- Switch role -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSwitchRole"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:gravity="center"
-                    android:insetBottom="0dp"
-                    android:insetTop="0dp"
-                    android:text="Masuk sebagai Penjual"
-                    android:textAllCaps="false"
-                    android:textColor="@color/light_on_primary"
-                    android:textSize="14sp"
-                    app:backgroundTint="@color/light_tertiary"
-                    app:cornerRadius="24dp"
-                    app:icon="@drawable/ic_store"
-                    app:iconGravity="textStart"
-                    app:iconPadding="10dp"
-                    app:iconSize="20dp"
-                    app:iconTint="@color/light_on_primary"
-                    app:rippleColor="#33FFFFFF" />
-
+                
                 <!-- Register (hanya kata Daftar) -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -472,18 +283,22 @@
                         android:id="@+id/tvRegisterLink"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:minWidth="48dp"
+                        android:minHeight="48dp"
+                        android:gravity="center"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:focusable="true"
                         android:fontFamily="@font/plus_jakarta_sans_semibold"
-                        android:padding="4dp"
+                        android:padding="8dp"
                         android:text="Daftar"
                         android:textColor="@color/light_primary"
-                        android:textSize="13sp" />
+                        android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

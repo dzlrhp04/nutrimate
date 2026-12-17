@@ -39,12 +39,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = FoodCardAdapter { food ->
+        adapter = FoodCardAdapter(onClick = { food ->
             startActivity(
                 Intent(requireContext(), FoodDetailActivity::class.java)
                     .putExtra(FoodDetailActivity.EXTRA_FOOD_ID, food.id)
             )
-        }
+        })
         view.findViewById<RecyclerView>(R.id.rvHomeRecommendations).apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@HomeFragment.adapter
@@ -54,22 +54,22 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             (activity as? MainActivity)?.openNotifications()
         }
         view.findViewById<View>(R.id.btnHomeGoCalorie).setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_calorie)
+            (activity as? MainActivity)?.openCalorie()
         }
         view.findViewById<View>(R.id.tvHomeSeeCalorie).setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_calorie)
+            (activity as? MainActivity)?.openCalorie()
         }
         view.findViewById<View>(R.id.tvHomeSeeAllFoods).setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_explore)
+            (activity as? MainActivity)?.openExplore()
         }
         view.findViewById<View>(R.id.cardQuickExplore).setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_explore)
+            (activity as? MainActivity)?.openExplore()
         }
         view.findViewById<View>(R.id.cardQuickSchedule).setOnClickListener {
             (activity as? MainActivity)?.openMealSchedule()
         }
         view.findViewById<View>(R.id.cardQuickWater).setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_water)
+            (activity as? MainActivity)?.openWater()
         }
         view.findViewById<View>(R.id.btnHomeQuickWater).setOnClickListener {
             confirmQuickWater(250)
@@ -93,7 +93,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             val today = DateUtils.todayIso()
             val consumptions = app.repository.consumptions.getByDate(userId, today)
             val waters = app.repository.waters.getByDate(userId, today)
-            val recommendations = app.repository.foods.getRecommendations(6)
+            val recommendations = app.repository.foods.getRecommendations(6, user.calorieTarget)
 
             bindCalories(
                 consumed = consumptions.sumOf { it.calories },

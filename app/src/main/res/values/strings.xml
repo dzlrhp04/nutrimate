@@ -16,19 +16,8 @@
     <string name="login_show_password">Tampilkan password</string>
     <string name="login_hide_password">Sembunyikan password</string>
     <string name="login_button">Masuk</string>
-    <string name="login_quick_role">Masuk cepat sebagai</string>
-    <string name="login_role_student">Mahasiswa</string>
-    <string name="login_role_seller">Penjual</string>
     <string name="login_no_account">Belum punya akun?</string>
     <string name="login_register_now">Daftar sekarang</string>
     <string name="login_screen_not_ready">Halaman ini belum tersedia</string>
 
-    <!-- Food emoji labels shared with the login header (UTF-16 escapes keep the XML encoding-safe) -->
-    <string name="splash_emoji_egg">\uD83C\uDF73</string>
-    <string name="splash_emoji_salad">\uD83E\uDD57</string>
-    <string name="splash_emoji_water">\uD83D\uDCA7</string>
-    <string name="splash_emoji_avocado">\uD83E\uDD51</string>
-    <string name="splash_emoji_bento">\uD83C\uDF71</string>
-    <string name="splash_emoji_stew">\uD83C\uDF72</string>
-    <string name="splash_emoji_apple">\uD83C\uDF4E</string>
 </resources>

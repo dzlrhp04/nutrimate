@@ -7,7 +7,7 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Kumpulan helper untuk tanggal, jam, sapaan, dan format Rupiah. */
+/** Kumpulan helper untuk tanggal, jam, sapaan, dan format angka. */
 object DateUtils {
 
     private val idLocale: Locale = Locale("id", "ID")
@@ -67,11 +67,6 @@ object DateUtils {
             val parts = time.split(":")
             parts[0].toInt() * 60 + parts[1].toInt()
         }.getOrDefault(0)
-    }
-
-    fun rupiah(value: Int): String {
-        val formatter = NumberFormat.getNumberInstance(idLocale)
-        return "Rp" + formatter.format(value)
     }
 
     fun thousand(value: Int): String {

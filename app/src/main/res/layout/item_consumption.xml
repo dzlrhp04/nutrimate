@@ -17,14 +17,15 @@
         android:orientation="horizontal"
         android:padding="12dp">
 
-        <TextView
-            android:id="@+id/tvConsumptionEmoji"
+        <ImageView
+            android:id="@+id/ivConsumptionIcon"
             android:layout_width="46dp"
             android:layout_height="46dp"
             android:background="@drawable/bg_tile_neutral"
-            android:gravity="center"
-            android:text="🍱"
-            android:textSize="20sp" />
+            android:contentDescription="Ikon waktu makan"
+            android:padding="11dp"
+            android:src="@drawable/ic_restaurant"
+            app:tint="@color/light_primary" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -78,8 +79,8 @@
 
                 <ImageButton
                     android:id="@+id/btnEditConsumption"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Ubah catatan makanan"
                     android:padding="7dp"
@@ -88,8 +89,8 @@
 
                 <ImageButton
                     android:id="@+id/btnDeleteConsumption"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="Hapus catatan makanan"
                     android:padding="7dp"

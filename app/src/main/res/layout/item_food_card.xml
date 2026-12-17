@@ -20,7 +20,7 @@
 
         <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="150dp"
+            android:layout_height="142dp"
             android:background="@color/light_surface_container_low">
 
             <ImageView
@@ -31,13 +31,15 @@
                 android:scaleType="centerCrop"
                 android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/tvFoodEmoji"
+            <ImageView
+                android:id="@+id/ivFoodPlaceholder"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="🍽️"
-                android:textSize="56sp" />
+                android:background="@color/light_surface_container"
+                android:contentDescription="Ilustrasi menu sehat"
+                android:padding="48dp"
+                android:src="@drawable/ic_restaurant"
+                app:tint="@color/light_primary" />
 
             <TextView
                 android:id="@+id/tvFoodBadge"
@@ -51,7 +53,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="4dp"
-                android:text="Tinggi Protein"
+                android:text="Menu Sehat"
                 android:textColor="@color/light_on_primary"
                 android:textSize="11sp" />
         </FrameLayout>
@@ -69,12 +71,12 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/tvFoodStore"
+                    android:id="@+id/tvFoodMeta"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Kantin Sehat FKM"
+                    android:text="1 Porsi"
                     android:textColor="@color/light_on_surface_variant"
                     android:textSize="12sp" />
 
@@ -103,31 +105,55 @@
                 android:textColor="@color/light_on_surface"
                 android:textSize="15sp" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvFoodMacros"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:gravity="center_vertical"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/plus_jakarta_sans_regular"
+                android:text="Protein 36 g · Karbo 54 g · Lemak 14 g"
+                android:textColor="@color/light_on_surface_variant"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/tvFoodDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/plus_jakarta_sans_regular"
+                android:maxLines="2"
+                android:text="Deskripsi singkat menu sehat."
+                android:textColor="@color/light_on_surface_variant"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutFoodActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/tvFoodPrice"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:text="Rp15.000"
-                    android:textColor="@color/light_primary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tvFoodMeta"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFoodView"
+                    style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="★ 4.9 · 1 Porsi"
-                    android:textColor="@color/light_on_surface_variant"
-                    android:textSize="12sp" />
+                    android:layout_height="40dp"
+                    android:fontFamily="@font/plus_jakarta_sans_semibold"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:text="Lihat Detail"
+                    android:textAllCaps="false"
+                    android:textColor="@color/light_primary"
+                    android:textSize="12sp"
+                    app:icon="@drawable/ic_visibility"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/light_primary"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp" />
+
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

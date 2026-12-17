@@ -8,7 +8,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.nutrimate.MainActivity
 import com.example.nutrimate.NutriMateApp
 import com.example.nutrimate.R
 import com.example.nutrimate.activities.ScheduleEditActivity
@@ -43,9 +42,6 @@ class MealScheduleFragment : Fragment(R.layout.fragment_schedule) {
             adapter = this@MealScheduleFragment.adapter
         }
 
-        view.findViewById<View>(R.id.btnScheduleMenu).setOnClickListener {
-            (activity as? MainActivity)?.openDrawer()
-        }
         view.findViewById<View>(R.id.btnAddSchedule).setOnClickListener { openEditor(0L) }
     }
 

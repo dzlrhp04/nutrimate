@@ -22,7 +22,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 /**
- * Halaman Jelajahi: mencari dan memfilter menu sehat dari semua penjual.
+ * Halaman List Menu: katalog rekomendasi makanan sehat bersifat read-only.
+ * Pengguna dapat mencari, memfilter, dan melihat detail; tidak mengelola data menu.
  */
 class ExploreFragment : Fragment(R.layout.fragment_explore) {
 
@@ -39,8 +40,8 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
     private var filter: Filter = Filter.ALL
     private var sort: Sort = Sort.NEWEST
 
-    private enum class Filter { ALL, CHEAP, PROTEIN, LOW_CAL }
-    private enum class Sort { NEWEST, CHEAPEST, LOWEST_CAL, HIGHEST_PROTEIN }
+    private enum class Filter { ALL, PROTEIN, LOW_CAL, BALANCED }
+    private enum class Sort { NEWEST, LOWEST_CAL, HIGHEST_PROTEIN }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -50,22 +51,17 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
         emptyLayout = view.findViewById(R.id.layoutExploreEmpty)
         recycler = view.findViewById(R.id.rvExploreFoods)
 
-        adapter = FoodCardAdapter { food ->
-            startActivity(
-                Intent(requireContext(), FoodDetailActivity::class.java)
-                    .putExtra(FoodDetailActivity.EXTRA_FOOD_ID, food.id)
-            )
-        }
+        adapter = FoodCardAdapter(onClick = { food -> openDetail(food) })
         recycler.layoutManager = LinearLayoutManager(requireContext())
         recycler.adapter = adapter
 
         view.findViewById<View>(R.id.chipAll).setOnClickListener { setFilter(Filter.ALL) }
-        view.findViewById<View>(R.id.chipCheap).setOnClickListener { setFilter(Filter.CHEAP) }
         view.findViewById<View>(R.id.chipProtein).setOnClickListener { setFilter(Filter.PROTEIN) }
         view.findViewById<View>(R.id.chipLowCal).setOnClickListener { setFilter(Filter.LOW_CAL) }
+        view.findViewById<View>(R.id.chipBalanced).setOnClickListener { setFilter(Filter.BALANCED) }
         view.findViewById<View>(R.id.catHealthy).setOnClickListener { setFilter(Filter.ALL) }
         view.findViewById<View>(R.id.catVeg).setOnClickListener { setFilter(Filter.LOW_CAL) }
-        view.findViewById<View>(R.id.catCheap).setOnClickListener { setFilter(Filter.CHEAP) }
+        view.findViewById<View>(R.id.catBalanced).setOnClickListener { setFilter(Filter.BALANCED) }
         view.findViewById<View>(R.id.btnExploreFilter).setOnClickListener { showSortDialog() }
 
         searchInput.addTextChangedListener(object : TextWatcher {
@@ -85,9 +81,16 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
 
     private fun loadFoods() {
         viewLifecycleOwner.lifecycleScope.launch {
-            allFoods = app.repository.foods.getAvailable()
+            allFoods = app.repository.foods.getAll()
             applyFilter()
         }
+    }
+
+    private fun openDetail(food: FoodEntity) {
+        startActivity(
+            Intent(requireContext(), FoodDetailActivity::class.java)
+                .putExtra(FoodDetailActivity.EXTRA_FOOD_ID, food.id)
+        )
     }
 
     private fun setFilter(newFilter: Filter) {
@@ -99,33 +102,33 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
         val filtered = allFoods.filter { food ->
             val matchesQuery = query.isBlank() ||
                 food.name.contains(query, ignoreCase = true) ||
-                food.storeName.contains(query, ignoreCase = true) ||
-                food.description.contains(query, ignoreCase = true)
+                food.description.contains(query, ignoreCase = true) ||
+                food.composition.contains(query, ignoreCase = true)
             val matchesFilter = when (filter) {
                 Filter.ALL -> true
-                Filter.CHEAP -> food.price < 15000
                 Filter.PROTEIN -> food.protein >= 20
-                Filter.LOW_CAL -> food.calories <= 350
+                Filter.LOW_CAL -> food.calories in 1..350
+                Filter.BALANCED -> food.calories in 300..600 && food.protein >= 15
             }
             matchesQuery && matchesFilter
         }
 
         val sorted = when (sort) {
             Sort.NEWEST -> filtered.sortedByDescending { it.createdAt }
-            Sort.CHEAPEST -> filtered.sortedBy { it.price }
             Sort.LOWEST_CAL -> filtered.sortedBy { it.calories }
             Sort.HIGHEST_PROTEIN -> filtered.sortedByDescending { it.protein }
         }
 
         adapter.submit(sorted)
-        countText.text = "${sorted.size} menu tersedia"
+        countText.text = "${sorted.size} menu ditemukan"
         recycler.visibility = if (sorted.isEmpty()) View.GONE else View.VISIBLE
         emptyLayout.visibility = if (sorted.isEmpty()) View.VISIBLE else View.GONE
 
-        updateChip(view?.findViewById(R.id.chipAll), filter == Filter.ALL)
-        updateChip(view?.findViewById(R.id.chipCheap), filter == Filter.CHEAP)
-        updateChip(view?.findViewById(R.id.chipProtein), filter == Filter.PROTEIN)
-        updateChip(view?.findViewById(R.id.chipLowCal), filter == Filter.LOW_CAL)
+        val root = view ?: return
+        updateChip(root.findViewById(R.id.chipAll), filter == Filter.ALL)
+        updateChip(root.findViewById(R.id.chipProtein), filter == Filter.PROTEIN)
+        updateChip(root.findViewById(R.id.chipLowCal), filter == Filter.LOW_CAL)
+        updateChip(root.findViewById(R.id.chipBalanced), filter == Filter.BALANCED)
     }
 
     private fun updateChip(chip: TextView?, selected: Boolean) {
@@ -142,20 +145,18 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
     }
 
     private fun showSortDialog() {
-        val options = arrayOf("Menu terbaru", "Harga termurah", "Kalori terendah", "Protein tertinggi")
+        val options = arrayOf("Menu terbaru", "Kalori terendah", "Protein tertinggi")
         val checked = when (sort) {
             Sort.NEWEST -> 0
-            Sort.CHEAPEST -> 1
-            Sort.LOWEST_CAL -> 2
-            Sort.HIGHEST_PROTEIN -> 3
+            Sort.LOWEST_CAL -> 1
+            Sort.HIGHEST_PROTEIN -> 2
         }
         MaterialAlertDialogBuilder(requireContext())
             .setTitle("Urutkan menu")
             .setSingleChoiceItems(options, checked) { dialog, which ->
                 sort = when (which) {
-                    1 -> Sort.CHEAPEST
-                    2 -> Sort.LOWEST_CAL
-                    3 -> Sort.HIGHEST_PROTEIN
+                    1 -> Sort.LOWEST_CAL
+                    2 -> Sort.HIGHEST_PROTEIN
                     else -> Sort.NEWEST
                 }
                 applyFilter()

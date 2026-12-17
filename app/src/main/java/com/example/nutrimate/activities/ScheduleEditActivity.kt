@@ -20,6 +20,8 @@ import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.MealScheduleEntity
 import com.example.nutrimate.notifications.MealReminderScheduler
 import com.example.nutrimate.notifications.NotificationHelper
+import com.example.nutrimate.util.TopAppBar
+import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -36,7 +38,7 @@ class ScheduleEditActivity : AppCompatActivity() {
     private val app by lazy { application as NutriMateApp }
     private val session by lazy { SessionManager(this) }
 
-    private lateinit var tvTitle: TextView
+    private lateinit var topBar: MaterialToolbar
     private lateinit var etMealType: MaterialAutoCompleteTextView
     private lateinit var tvTime: TextView
     private lateinit var etTarget: EditText
@@ -54,15 +56,15 @@ class ScheduleEditActivity : AppCompatActivity() {
         setContentView(R.layout.activity_schedule_edit)
 
         userId = session.getUserId()
-        if (userId <= 0L || !session.isStudent()) {
-            Toast.makeText(this, "Jadwal hanya untuk akun mahasiswa", Toast.LENGTH_SHORT).show()
+        if (userId <= 0L) {
+            Toast.makeText(this, "Sesi tidak valid, silakan masuk lagi", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
         NotificationHelper.ensureChannel(this)
 
-        tvTitle = findViewById(R.id.tvScheduleFormTitle)
+        topBar = TopAppBar.back(this, R.id.topAppBar, "Tambah Jadwal")
         etMealType = findViewById(R.id.etScheduleMealType)
         tvTime = findViewById(R.id.tvScheduleTime)
         etTarget = findViewById(R.id.etScheduleTarget)
@@ -82,7 +84,6 @@ class ScheduleEditActivity : AppCompatActivity() {
 
         tvTime.text = time
         tvTime.setOnClickListener { showTimePicker() }
-        findViewById<View>(R.id.btnScheduleBack).setOnClickListener { finish() }
         btnSave.setOnClickListener { saveSchedule() }
         btnDelete.setOnClickListener { confirmDelete() }
 
@@ -91,7 +92,7 @@ class ScheduleEditActivity : AppCompatActivity() {
         if (scheduleId > 0L) {
             loadSchedule(scheduleId)
         } else {
-            tvTitle.text = "Tambah Jadwal"
+            topBar.title = "Tambah Jadwal"
             etMealType.setText("Sarapan", false)
             etTarget.setText((userCalorieTarget * 25 / 100).toString())
             btnDelete.visibility = View.GONE
@@ -139,7 +140,7 @@ class ScheduleEditActivity : AppCompatActivity() {
 
             existing = schedule
             time = schedule.time
-            tvTitle.text = "Ubah Jadwal"
+            topBar.title = "Ubah Jadwal"
             etMealType.setText(schedule.mealType, false)
             tvTime.text = schedule.time
             etTarget.setText(schedule.targetCalories.toString())

@@ -11,7 +11,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.nutrimate.MainActivity
 import com.example.nutrimate.NutriMateApp
 import com.example.nutrimate.R
 import com.example.nutrimate.adapters.WaterAdapter
@@ -44,9 +43,6 @@ class WaterFragment : Fragment(R.layout.fragment_water) {
             adapter = this@WaterFragment.adapter
         }
 
-        view.findViewById<View>(R.id.btnWaterMenu).setOnClickListener {
-            (activity as? MainActivity)?.openDrawer()
-        }
         view.findViewById<View>(R.id.btnWater250).setOnClickListener {
             showWaterDialog(250, null)
         }
@@ -93,9 +89,9 @@ class WaterFragment : Fragment(R.layout.fragment_water) {
                 "dari target ${DateUtils.thousand(target)} ml"
             root.findViewById<TextView>(R.id.tvWaterPercent).text = "$percent%"
             root.findViewById<TextView>(R.id.tvWaterRemaining).text = if (remaining > 0) {
-                "Sisa ${DateUtils.thousand(remaining)} ml lagi, semangat hidrasi! 💦"
+                "Sisa ${DateUtils.thousand(remaining)} ml lagi, semangat hidrasi!"
             } else {
-                "Target air hari ini tercapai. Hebat! 🎉"
+                "Target air hari ini tercapai. Hebat!"
             }
             root.findViewById<ProgressBar>(R.id.waterProgress).progress = percent
             root.findViewById<TextView>(R.id.tvWaterCount).text =
@@ -172,7 +168,7 @@ class WaterFragment : Fragment(R.layout.fragment_water) {
             loadData()
             Toast.makeText(
                 requireContext(),
-                "Catatan air tersimpan: $amount ml 💧",
+                "Catatan air tersimpan: $amount ml",
                 Toast.LENGTH_SHORT
             ).show()
         }

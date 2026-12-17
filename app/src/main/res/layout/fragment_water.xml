@@ -15,49 +15,17 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvWaterDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:fontFamily="@font/plus_jakarta_sans_regular"
             android:paddingStart="16dp"
-            android:paddingTop="22dp"
-            android:paddingEnd="16dp">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/rubik_semibold"
-                    android:text="Air Minum"
-                    android:textColor="@color/light_on_surface"
-                    android:textSize="24sp" />
-
-                <TextView
-                    android:id="@+id/tvWaterDate"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Minggu, 13 Desember 2026"
-                    android:textColor="@color/light_on_surface_variant"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <ImageButton
-                android:id="@+id/btnWaterMenu"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_circle_white"
-                android:contentDescription="Buka menu"
-                android:padding="11dp"
-                android:src="@drawable/ic_menu"
-                app:tint="@color/light_on_surface" />
-        </LinearLayout>
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:text="Minggu, 13 Desember 2026"
+            android:textColor="@color/light_on_surface_variant"
+            android:textSize="12sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -79,8 +47,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:drawableStart="@drawable/ic_water"
+                    android:drawablePadding="6dp"
+                    android:drawableTint="@color/light_on_secondary"
                     android:fontFamily="@font/plus_jakarta_sans_semibold"
-                    android:text="💧 Total hari ini"
+                    android:text="Total hari ini"
                     android:textColor="@color/light_on_secondary"
                     android:textSize="13sp" />
 
@@ -134,7 +105,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:fontFamily="@font/plus_jakarta_sans_medium"
-                android:text="Sisa 2.000 ml lagi, semangat hidrasi! 💦"
+                android:text="Sisa 2.000 ml lagi, semangat hidrasi!"
                 android:textColor="@color/light_on_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -257,13 +228,14 @@
                 android:orientation="horizontal"
                 android:padding="14dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:background="@drawable/bg_tile_secondary"
-                    android:gravity="center"
-                    android:text="📈"
-                    android:textSize="16sp" />
+                    android:contentDescription="Tren minum air"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_trending_up"
+                    app:tint="@color/light_secondary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -329,7 +301,7 @@
             android:layout_marginEnd="16dp"
             android:fontFamily="@font/plus_jakarta_sans_regular"
             android:gravity="center"
-            android:text="Belum ada catatan minum hari ini.\nYuk minum segelas air dulu! 💧"
+            android:text="Belum ada catatan minum hari ini.\nYuk minum segelas air dulu!"
             android:textColor="@color/light_on_surface_variant"
             android:textSize="12sp"
             android:visibility="gone" />

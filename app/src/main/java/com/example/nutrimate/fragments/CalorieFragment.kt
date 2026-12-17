@@ -13,7 +13,6 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.nutrimate.MainActivity
 import com.example.nutrimate.NutriMateApp
 import com.example.nutrimate.R
 import com.example.nutrimate.activities.AddConsumptionActivity
@@ -56,9 +55,6 @@ class CalorieFragment : Fragment(R.layout.fragment_calorie) {
             adapter = this@CalorieFragment.adapter
         }
 
-        view.findViewById<View>(R.id.btnCalorieMenu).setOnClickListener {
-            (activity as? MainActivity)?.openDrawer()
-        }
         view.findViewById<View>(R.id.btnAddConsumption).setOnClickListener {
             startActivity(
                 Intent(requireContext(), AddConsumptionActivity::class.java)
@@ -152,7 +148,7 @@ class CalorieFragment : Fragment(R.layout.fragment_calorie) {
         root.findViewById<TextView>(R.id.tvCalorieRemaining).text = when {
             consumed == 0 -> "Belum ada kalori tercatat hari ini"
             remaining > 0 -> "Sisa ${DateUtils.thousand(remaining)} kkal untuk hari ini"
-            else -> "Target kalori hari ini sudah terpenuhi 🎉"
+            else -> "Target kalori hari ini sudah terpenuhi"
         }
         root.findViewById<TextView>(R.id.tvCalorieStatus).text = when {
             consumed == 0 -> "Belum Catat"

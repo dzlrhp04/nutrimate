@@ -5,8 +5,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/light_surface"
+    android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context=".activities.FoodDetailActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        style="@style/Widget.NutriMate.TopAppBar"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="Detail Makanan" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -34,25 +41,14 @@
                     android:scaleType="centerCrop"
                     android:visibility="gone" />
 
-                <TextView
-                    android:id="@+id/tvFoodDetailEmoji"
+                <ImageView
+                    android:id="@+id/ivFoodDetailPlaceholder"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="🍱"
-                    android:textSize="84sp" />
-
-                <ImageButton
-                    android:id="@+id/btnFoodBack"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:layout_gravity="top|start"
-                    android:layout_margin="16dp"
-                    android:background="@drawable/bg_circle_white"
-                    android:contentDescription="Kembali"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_arrow_back"
-                    app:tint="@color/light_on_surface" />
+                    android:contentDescription="Ilustrasi menu sehat"
+                    android:padding="72dp"
+                    android:src="@drawable/ic_restaurant"
+                    app:tint="@color/light_primary" />
 
                 <TextView
                     android:id="@+id/tvFoodDetailBadge"
@@ -80,11 +76,10 @@
                 android:paddingEnd="16dp">
 
                 <TextView
-                    android:id="@+id/tvFoodDetailStore"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/plus_jakarta_sans_regular"
-                    android:text="Kantin Sehat FKM"
+                    android:text="Rekomendasi Menu Sehat"
                     android:textColor="@color/light_on_surface_variant"
                     android:textSize="12sp" />
 
@@ -106,18 +101,8 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/tvFoodDetailPrice"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:fontFamily="@font/plus_jakarta_sans_semibold"
-                        android:text="Rp15.000"
-                        android:textColor="@color/light_primary"
-                        android:textSize="20sp" />
-
-                    <TextView
                         android:id="@+id/tvFoodDetailPortion"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_pill_neutral"
                         android:fontFamily="@font/plus_jakarta_sans_medium"

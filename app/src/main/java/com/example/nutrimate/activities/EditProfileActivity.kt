@@ -16,11 +16,12 @@ import com.example.nutrimate.R
 import com.example.nutrimate.data.SessionManager
 import com.example.nutrimate.data.entity.UserEntity
 import com.example.nutrimate.util.ImageUtils
+import com.example.nutrimate.util.TopAppBar
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.launch
 
 /**
- * Halaman Edit Profil untuk mahasiswa dan penjual.
+ * Halaman Edit Profil mahasiswa.
  * Mengubah data diri, foto, serta target kalori dan air harian.
  */
 class EditProfileActivity : AppCompatActivity() {
@@ -33,8 +34,6 @@ class EditProfileActivity : AppCompatActivity() {
     private lateinit var etFullName: EditText
     private lateinit var etEmail: EditText
     private lateinit var etUsername: EditText
-    private lateinit var etStoreName: EditText
-    private lateinit var layoutStore: View
     private lateinit var etCalorieTarget: EditText
     private lateinit var etWaterTarget: EditText
     private lateinit var btnSave: MaterialButton
@@ -61,18 +60,17 @@ class EditProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_edit_profile)
 
+        TopAppBar.back(this, R.id.topAppBar, "Ubah Profil")
+
         ivAvatar = findViewById(R.id.ivEditAvatarPhoto)
         tvInitial = findViewById(R.id.tvEditAvatarInitial)
         etFullName = findViewById(R.id.etEditFullName)
         etEmail = findViewById(R.id.etEditEmail)
         etUsername = findViewById(R.id.etEditUsername)
-        etStoreName = findViewById(R.id.etEditStoreName)
-        layoutStore = findViewById(R.id.layoutEditStore)
         etCalorieTarget = findViewById(R.id.etEditCalorieTarget)
         etWaterTarget = findViewById(R.id.etEditWaterTarget)
         btnSave = findViewById(R.id.btnSaveProfile)
 
-        findViewById<View>(R.id.btnEditProfileBack).setOnClickListener { finish() }
         findViewById<View>(R.id.btnChangeProfilePhoto).setOnClickListener {
             pickImage.launch("image/*")
         }
@@ -106,12 +104,8 @@ class EditProfileActivity : AppCompatActivity() {
             etFullName.setText(user.fullName)
             etEmail.setText(user.email)
             etUsername.setText(user.username)
-            etStoreName.setText(user.storeName)
             etCalorieTarget.setText(user.calorieTarget.toString())
             etWaterTarget.setText(user.waterTarget.toString())
-
-            layoutStore.visibility =
-                if (user.role == UserEntity.ROLE_SELLER) View.VISIBLE else View.GONE
         }
     }
 
@@ -120,10 +114,8 @@ class EditProfileActivity : AppCompatActivity() {
         val fullName = etFullName.text.toString().trim()
         val email = etEmail.text.toString().trim().lowercase()
         val username = etUsername.text.toString().trim().lowercase()
-        val storeName = etStoreName.text.toString().trim()
         val calorieTarget = etCalorieTarget.text.toString().toIntOrNull()
         val waterTarget = etWaterTarget.text.toString().toIntOrNull()
-        val isSeller = user.role == UserEntity.ROLE_SELLER
 
         if (fullName.length < 3) {
             etFullName.error = "Nama lengkap minimal 3 karakter"
@@ -138,11 +130,6 @@ class EditProfileActivity : AppCompatActivity() {
         if (username.length < 3 || username.any { it.isWhitespace() }) {
             etUsername.error = "Username minimal 3 karakter tanpa spasi"
             etUsername.requestFocus()
-            return
-        }
-        if (isSeller && storeName.length < 3) {
-            etStoreName.error = "Nama toko/kantin wajib diisi"
-            etStoreName.requestFocus()
             return
         }
         if (calorieTarget == null || calorieTarget !in 800..5000) {
@@ -182,25 +169,15 @@ class EditProfileActivity : AppCompatActivity() {
                     fullName = fullName,
                     email = email,
                     username = username,
-                    storeName = if (isSeller) storeName else "",
                     photoPath = selectedPhotoPath,
                     calorieTarget = calorieTarget,
                     waterTarget = waterTarget
                 )
                 app.repository.users.update(updated)
 
-                if (isSeller) {
-                    // Nama toko disimpan juga di setiap menu agar tampilan Jelajahi konsisten.
-                    app.repository.foods.getBySeller(user.id).forEach { food ->
-                        if (food.storeName != storeName) {
-                            app.repository.foods.update(food.copy(storeName = storeName))
-                        }
-                    }
-                }
-
                 Toast.makeText(
                     this@EditProfileActivity,
-                    "Profil berhasil diperbarui ✅",
+                    "Profil berhasil diperbarui",
                     Toast.LENGTH_SHORT
                 ).show()
                 finish()
