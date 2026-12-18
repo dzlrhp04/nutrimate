@@ -54,7 +54,7 @@ class AdminMainActivity : AppCompatActivity() {
         navigationView.setNavigationItemSelectedListener { item ->
             drawerLayout.closeDrawer(GravityCompat.START)
             when (item.itemId) {
-                R.id.drawer_admin_dashboard, R.id.drawer_admin_foods -> showDashboard()
+                R.id.drawer_admin_dashboard-> showDashboard()
                 R.id.drawer_logout -> showLogoutDialog()
             }
             true
